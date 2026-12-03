@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MethaneVision AI | Satellite Imagery</title>
+
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- Dashboard-style CSS -->
+    <link
+        rel="stylesheet"
+        href="css/satellite.css"
+    >
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                MethaneVision <span>AI</span>
+            </h2>
+
+            <p>
+                Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+        <a
+            href="dashboard.html"
+            class="nav-item"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <a
+            href="satellite.html"
+            class="nav-item active"
+        >
+
+            <i class="fa-solid fa-satellite"></i>
+
+            <span>Satellite Imagery</span>
+
+        </a>
+
+
+        <a
+            href="hotspot.html"
+            class="nav-item"
+        >
+
+            <i class="fa-solid fa-crosshairs"></i>
+
+            <span>Hotspot Detection</span>
+
+        </a>
+
+
+        <a
+            href="analysis.html"
+            class="nav-item"
+        >
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            <span>Analysis</span>
+
+        </a>
+
+
+        <a
+            href="reports.html"
+            class="nav-item"
+        >
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            <span>Reports</span>
+
+        </a>
+
+
+        <a
+            href="alerts.html"
+            class="nav-item"
+        >
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span>Alerts</span>
+
+            <span class="nav-badge">
+                3
+            </span>
+
+        </a>
+
+
+        <a
+            href="settings.html"
+            class="nav-item"
+        >
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="environment-box">
+
+            <div class="environment-icon">
+
+                <i class="fa-solid fa-earth-americas"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Environmental Monitoring
+                </strong>
+
+                <small>
+                    AI satellite intelligence
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="logout-btn"
+            id="logoutBtn"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <div class="page-title">
+
+                <span>
+                    SATELLITE MONITORING
+                </span>
+
+                <h1>
+                    Satellite Imagery
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <button
+                class="icon-btn"
+                title="Notifications"
+            >
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span class="notification-dot">
+                    3
+                </span>
+
+            </button>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Researcher
+                    </strong>
+
+                    <span>
+                        Environmental Analyst
+                    </span>
+
+                </div>
+
+
+                <i
+                    class="fa-solid fa-chevron-down profile-arrow"
+                ></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         PAGE CONTENT
+    ================================================= -->
+
+    <section class="satellite-content">
+
+
+        <!-- PAGE INTRO -->
+
+        <div class="page-intro">
+
+            <div>
+
+                <span class="section-label">
+                    SATELLITE DATA EXPLORER
+                </span>
+
+                <h2>
+                    Explore Satellite Imagery
+                </h2>
+
+                <p>
+                    View satellite observations, compare imagery,
+                    and prepare environmental data for methane analysis.
+                </p>
+
+            </div>
+
+
+            <div class="intro-status" id="satelliteStatus" role="status" aria-live="polite">
+
+                <span class="status-dot"></span>
+
+                Ready for AOI selection
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FILTER PANEL
+        ================================================= -->
+
+        <div class="filter-panel">
+
+            <div class="filter-group">
+
+                <label for="locationInput">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Area label
+                </label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="locationInput"
+                        placeholder="Mining area name (optional)"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="satelliteSelect">
+                    <i class="fa-solid fa-satellite"></i>
+                    Satellite
+                </label>
+
+                <select id="satelliteSelect">
+
+                    <option value="Sentinel-2">
+                        Sentinel-2
+                    </option>
+
+                    <option value="Landsat-8">
+                        Landsat-8
+                    </option>
+
+                    <option value="Landsat-9">
+                        Landsat-9
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="bboxInput">
+                    <i class="fa-solid fa-crosshairs"></i>
+                    AOI bounds
+                </label>
+                <div class="input-box">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <input
+                        type="text"
+                        id="bboxInput"
+                        inputmode="decimal"
+                        placeholder="76.10, 18.90, 76.20, 19.00"
+                        aria-describedby="bboxHint"
+                    >
+                </div>
+                <small class="field-hint" id="bboxHint">Min lon, min lat, max lon, max lat</small>
+            </div>
+
+            <div class="filter-group date-range-group">
+                <label for="startDateInput">
+                    <i class="fa-regular fa-calendar"></i>
+                    Date range (UTC)
+                </label>
+                <div class="date-range-inputs">
+                    <input type="date" id="startDateInput" aria-label="Start date, UTC">
+                    <span>to</span>
+                    <input type="date" id="endDateInput" aria-label="End date, UTC">
+                </div>
+            </div>
+
+            <div class="filter-group cloud-filter-group">
+                <label for="maxCloudCoverInput">
+                    <i class="fa-solid fa-cloud"></i>
+                    Max cloud (%)
+                </label>
+                <input type="number" id="maxCloudCoverInput" min="0" max="100" step="1" value="20">
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="loadImageBtn"
+            >
+
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                Load Image
+
+            </button>
+
+        </div>
+
+        <p class="load-status" id="loadStatus" role="status" aria-live="polite">
+            Enter a WGS84 bounding box and date range to load a Sentinel-2 image.
+        </p>
+
+
+
+        <!-- =================================================
+             IMAGE AREA
+        ================================================= -->
+
+        <div class="imagery-layout">
+
+
+            <!-- MAIN IMAGE -->
+
+            <div class="panel imagery-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            SATELLITE OBSERVATION
+                        </span>
+
+                        <h3>
+                            Selected Satellite Image
+                        </h3>
+
+                    </div>
+
+
+                    <div class="image-actions">
+
+                        <button
+                            class="small-btn"
+                            id="zoomBtn"
+                            title="Zoom"
+                            disabled
+                        >
+
+                            <i class="fa-solid fa-expand"></i>
+
+                        </button>
+
+
+                        <button
+                            class="small-btn"
+                            id="downloadBtn"
+                            title="Download"
+                            disabled
+                        >
+
+                            <i class="fa-solid fa-download"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="image-viewer">
+
+                    <img
+                        id="satelliteImage"
+                        alt="Selected Sentinel-2 true-color satellite image"
+                        hidden
+                    >
+
+                    <div class="image-placeholder" id="imagePlaceholder">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                        <strong>No satellite image selected</strong>
+                        <span>Choose an AOI and date range, then load an image.</span>
+                    </div>
+
+
+                    <!-- Overlay -->
+
+                    <div class="image-overlay" id="imageOverlay" hidden>
+
+                        <div class="image-tag">
+
+                            <i class="fa-solid fa-satellite"></i>
+
+                            <span id="selectedSatelliteLabel">Sentinel-2 L2A</span>
+
+                        </div>
+
+
+                        <div class="image-date" id="selectedImageDate">--</div>
+
+                    </div>
+
+
+                    <!-- Coordinates -->
+
+                    <div class="coordinates" id="imageCoordinates" hidden>
+                        <span id="imageLatitude">--</span>
+                        <span id="imageLongitude">--</span>
+                    </div>
+
+                </div>
+
+
+                <div class="image-footer">
+
+                    <div>
+
+                        <strong id="imageLocationName">Selected AOI</strong>
+                        <span id="imageLocationBounds">--</span>
+
+                    </div>
+
+
+                    <div class="image-quality">
+
+                        <span class="quality-dot"></span>
+                        <span id="imageQuality">Awaiting image</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE INFORMATION -->
+
+            <div class="right-panel">
+
+
+                <div class="panel metadata-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                IMAGE INFORMATION
+                            </span>
+
+                            <h3>
+                                Observation Details
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metadata-list">
+
+
+                        <div class="metadata-row">
+
+                            <span>
+                                Satellite
+                            </span>
+
+                            <strong id="metaSatellite">
+                                Sentinel-2
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metadata-row">
+
+                            <span>
+                                Observation
+                            </span>
+
+                            <strong id="metaDate">--</strong>
+
+                        </div>
+
+
+                        <div class="metadata-row">
+
+                            <span>
+                                Resolution
+                            </span>
+
+                            <strong id="metaResolution">--</strong>
+
+                        </div>
+
+
+                        <div class="metadata-row">
+
+                            <span>
+                                Coverage
+                            </span>
+
+                            <strong id="metaCoverage">--</strong>
+
+                        </div>
+
+
+                        <div class="metadata-row">
+
+                            <span>Cloud Cover</span>
+                            <strong id="metaCloudCover">--</strong>
+
+                        </div>
+
+
+                        <div class="metadata-row">
+
+                            <span>
+                                Processing
+                            </span>
+
+                            <strong class="success-text" id="metaProcessing">Awaiting image</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AI ANALYSIS -->
+
+                <div class="panel ai-panel">
+
+                    <div class="ai-icon">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+
+                    <div class="ai-content">
+                        <span>AI CLASSIFICATION ENGINE</span>
+                        <strong id="aiAnalysisTitle">Ready for methane detection</strong>
+                        <p id="aiAnalysisDesc">
+                            Run trained Random Forest model (27 features) directly on this Sentinel-2 GeoTIFF observation.
+                        </p>
+                        <div id="aiClassificationResult" style="display: none; margin: 10px 0; padding: 12px; border-radius: 8px; background: rgba(22, 135, 245, 0.08); font-size: 13px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                <span id="aiResultBadge" class="badge badge-neutral" style="font-weight: 600;">--</span>
+                                <strong id="aiResultConfidence" style="font-size: 14px;">--%</strong>
+                            </div>
+                            <div id="aiResultDetail" style="color: var(--text-light); font-size: 12px; margin-bottom: 8px;">--</div>
+                            <button class="secondary-btn small-btn" id="openAnalysisConsoleBtn" style="width: 100%; justify-content: center; font-size: 12px; margin-top: 4px;">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Analysis Console
+                            </button>
+                        </div>
+                        <button
+                            class="primary-btn small-primary"
+                            id="analysisBtn"
+                        >
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Run AI Plume Classification
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SPECTRAL BANDS
+        ================================================= -->
+
+        <div class="panel bands-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="panel-label">
+                        SPECTRAL DATA
+                    </span>
+
+                    <h3>
+                        Available Spectral Bands
+                    </h3>
+
+                </div>
+
+
+                <span class="band-info">
+                    Sentinel-2
+                </span>
+
+            </div>
+
+
+            <div class="bands-grid">
+
+
+                <div class="band-card" role="button" tabindex="0" aria-pressed="false" data-band="B02">
+
+                    <div class="band-number">
+                        B02
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Blue
+                        </strong>
+
+                        <span>
+                            490 nm
+                        </span>
+
+                    </div>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </div>
+
+
+                <div class="band-card" role="button" tabindex="0" aria-pressed="false" data-band="B03">
+
+                    <div class="band-number">
+                        B03
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Green
+                        </strong>
+
+                        <span>
+                            560 nm
+                        </span>
+
+                    </div>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </div>
+
+
+                <div class="band-card" role="button" tabindex="0" aria-pressed="false" data-band="B04">
+
+                    <div class="band-number">
+                        B04
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Red
+                        </strong>
+
+                        <span>
+                            665 nm
+                        </span>
+
+                    </div>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </div>
+
+
+                <div class="band-card" role="button" tabindex="0" aria-pressed="false" data-band="B08">
+
+                    <div class="band-number">
+                        B08
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            NIR
+                        </strong>
+
+                        <span>
+                            842 nm
+                        </span>
+
+                    </div>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </div>
+
+
+                <div class="band-card methane-band" role="button" tabindex="0" aria-pressed="false" data-band="B11">
+
+                    <div class="band-number">
+                        B11
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            SWIR
+                        </strong>
+
+                        <span>
+                            1610 nm
+                        </span>
+
+                    </div>
+
+                    <i class="fa-solid fa-fire"></i>
+
+                </div>
+
+
+                <div class="band-card methane-band" role="button" tabindex="0" aria-pressed="false" data-band="B12">
+
+                    <div class="band-number">
+                        B12
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            SWIR
+                        </strong>
+
+                        <span>
+                            2190 nm
+                        </span>
+
+                    </div>
+
+                    <i class="fa-solid fa-fire"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             COMPARISON
+        ================================================= -->
+
+        <div class="comparison-grid">
+
+
+            <div class="panel comparison-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            TEMPORAL COMPARISON
+                        </span>
+
+                        <h3>
+                            Before & After
+                        </h3>
+
+                    </div>
+
+
+                    <div class="comparison-controls">
+                        <select class="period-select" id="periodSelect" aria-label="Period before the selected date range">
+                            <option value="365" selected>Previous 365 days</option>
+                            <option value="14">Previous 14 days</option>
+                            <option value="30">Previous 30 days</option>
+                            <option value="90">Previous 90 days</option>
+                        </select>
+                        <button class="compare-btn" id="compareImagesBtn" disabled>
+                            <i class="fa-solid fa-code-compare"></i>
+                            Compare
+                        </button>
+                    </div>
+
+                </div>
+
+                <p class="comparison-status" id="compareStatus" role="status" aria-live="polite">
+                    Load a selected image to compare it with an earlier observation.
+                </p>
+
+
+                <div class="comparison-images">
+
+                    <div class="comparison-image">
+                        <img id="beforeImage" alt="Before Sentinel-2 observation" hidden>
+                        <div class="comparison-placeholder" id="beforePlaceholder">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <p id="beforePlaceholderText">Earlier observation will appear here.</p>
+                        </div>
+                        <span class="comparison-label" id="beforeLabel">Before</span>
+                    </div>
+
+
+                    <div class="comparison-image">
+                        <img id="afterImage" alt="After Sentinel-2 observation" hidden>
+                        <div class="comparison-placeholder" id="afterPlaceholder">
+                            <i class="fa-solid fa-satellite"></i>
+                            <p>Load an image to show the after observation.</p>
+                        </div>
+                        <span class="comparison-label" id="afterLabel">After</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK INFO -->
+
+            <div class="panel quick-info-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            DATA SUMMARY
+                        </span>
+
+                        <h3>
+                            Current Dataset
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dataset-list">
+
+
+                    <div class="dataset-item">
+
+                        <div class="dataset-icon blue">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                6 Bands
+                            </strong>
+
+                            <span>
+                                Spectral channels
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dataset-item">
+
+                        <div class="dataset-icon green">
+
+                            <i class="fa-solid fa-cloud"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                4.2%
+                            </strong>
+
+                            <span>
+                                Cloud coverage
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dataset-item">
+
+                        <div class="dataset-icon orange">
+
+                            <i class="fa-solid fa-expand"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                10 m
+                            </strong>
+
+                            <span>
+                                Spatial resolution
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dataset-item">
+
+                        <div class="dataset-icon purple">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                10:32 UTC
+                            </strong>
+
+                            <span>
+                                Capture time
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <div>
+
+                <i class="fa-solid fa-leaf"></i>
+
+                MethaneVision AI
+
+            </div>
+
+
+            <span>
+
+                Satellite Data&nbsp;&nbsp;•&nbsp;&nbsp;
+                AI Analysis&nbsp;&nbsp;•&nbsp;&nbsp;
+                A Cleaner Tomorrow
+
+            </span>
+
+        </footer>
+
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js"
+></script>
+
+<script type="module" src="js/theme.js"></script>
+
+<script
+    type="module"
+    src="js/satellite.js?v=4"
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,677 @@
+/* =====================================================
+   METHANEVISION AI
+   HOTSPOT DETECTION
+   Dashboard-matched UI
+===================================================== */
+
+
+/* ================================
+   CONTENT
+================================ */
+
+.hotspot-content {
+    padding-bottom: 25px;
+}
+
+
+/* ================================
+   INTRO
+================================ */
+
+.hotspot-welcome {
+    margin-bottom: 20px;
+}
+
+.hotspot-welcome .welcome-text h2 {
+    max-width: 700px;
+}
+
+
+/* ================================
+   HOTSPOT PANEL
+================================ */
+
+.hotspot-panel {
+    width: 100%;
+}
+
+
+/* ================================
+   PANEL HEADER
+================================ */
+
+.hotspot-panel-header {
+    min-height: 72px;
+}
+
+
+/* Fixed List View */
+
+.fixed-list-view {
+    height: 34px;
+
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    border-radius: 6px;
+
+    background: #eaf4ff;
+
+    color: #0b5db7;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.fixed-list-view i {
+    font-size: 12px;
+}
+
+
+/* ================================
+   FILTERS
+================================ */
+
+.hotspot-filters {
+
+    padding: 16px 20px;
+
+    background: #fbfcfe;
+
+    border-bottom: 1px solid #edf1f5;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(230px, 1.6fr)
+        minmax(150px, .8fr)
+        minmax(160px, .8fr)
+        auto;
+
+    gap: 12px;
+
+    align-items: end;
+}
+
+
+.filter-item label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #74849a;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+}
+
+
+.filter-input,
+.filter-item select {
+
+    height: 38px;
+
+    width: 100%;
+
+    border: 1px solid #dce5ef;
+
+    border-radius: 6px;
+
+    background: white;
+
+    color: #40516a;
+
+    font-size: 11px;
+
+    outline: none;
+
+}
+
+
+.filter-input {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0 11px;
+}
+
+
+.filter-input i {
+
+    color: #91a0b1;
+
+    font-size: 11px;
+
+}
+
+
+.filter-input input {
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #40516a;
+
+    font-size: 11px;
+
+}
+
+
+.filter-input input::placeholder {
+
+    color: #9aa8b8;
+
+}
+
+
+.filter-item select {
+
+    padding: 0 10px;
+
+}
+
+
+.filter-input:focus-within,
+.filter-item select:focus {
+
+    border-color: #1687f5;
+
+    box-shadow:
+        0 0 0 3px rgba(22,135,245,.08);
+}
+
+
+.filter-clear {
+
+    height: 38px;
+
+    padding: 0 14px;
+
+    border: 1px solid #cbd9e8;
+
+    border-radius: 6px;
+
+    background: white;
+
+    color: #0b5db7;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.filter-clear:hover {
+
+    background: #eaf4ff;
+}
+
+
+/* ================================
+   HOTSPOT LIST
+================================ */
+
+.hotspot-list {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+/* ================================
+   ROW
+================================ */
+
+.hotspot-row {
+
+    min-width: 1050px;
+
+    min-height: 82px;
+
+    padding: 13px 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        35px
+        1.7fr
+        1fr
+        1fr
+        85px
+        75px
+        1.1fr
+        70px;
+
+    gap: 14px;
+
+    align-items: center;
+
+    border-bottom: 1px solid #edf1f5;
+
+    transition: background .2s ease;
+}
+
+
+.hotspot-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.hotspot-row:hover {
+
+    background: #fbfdff;
+}
+
+
+/* ================================
+   NUMBER
+================================ */
+
+.hotspot-number {
+
+    color: #8b9bad;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* ================================
+   LOCATION
+================================ */
+
+.hotspot-location {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+.hotspot-icon {
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+}
+
+
+.high-icon {
+
+    color: #ef5350;
+
+    background: #fff0f0;
+}
+
+
+.medium-icon {
+
+    color: #f59e0b;
+
+    background: #fff6e2;
+}
+
+
+.low-icon {
+
+    color: #10a875;
+
+    background: #e9faf4;
+}
+
+
+.hotspot-location strong {
+
+    display: block;
+
+    color: #132238;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.hotspot-location span {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8a98aa;
+
+    font-size: 9px;
+
+}
+
+
+/* ================================
+   DATA
+================================ */
+
+.hotspot-data span,
+.source-type span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #8998a9;
+
+    font-size: 8px;
+
+}
+
+
+.hotspot-data strong,
+.source-type strong {
+
+    color: #40516a;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+
+/* ================================
+   CONFIDENCE
+================================ */
+
+.hotspot-confidence span {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #132238;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.confidence-bar {
+
+    width: 68px;
+
+    height: 5px;
+
+    background: #e8eef4;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+.confidence-bar div {
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #1687f5,
+            #0b5db7
+        );
+}
+
+
+/* ================================
+   SEVERITY
+================================ */
+
+.severity-badge {
+
+    width: 57px;
+
+    height: 23px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+
+.severity-badge.high {
+
+    background: #fff0f0;
+
+    color: #df4148;
+}
+
+
+.severity-badge.medium {
+
+    background: #fff3dc;
+
+    color: #b77800;
+}
+
+
+.severity-badge.low {
+
+    background: #e7f8f2;
+
+    color: #078766;
+}
+
+
+/* ================================
+   VIEW BUTTON
+================================ */
+
+.view-btn {
+
+    height: 30px;
+
+    padding: 0 9px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #0b5db7;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+
+.view-btn i {
+
+    margin-left: 4px;
+
+    font-size: 9px;
+}
+
+
+.view-btn:hover {
+
+    color: #1687f5;
+}
+
+
+/* ================================
+   PAGINATION
+================================ */
+
+.hotspot-pagination {
+
+    min-height: 60px;
+
+    padding: 0 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-top: 1px solid #edf1f5;
+
+    color: #8998a9;
+
+    font-size: 9px;
+}
+
+
+.pagination-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+.pagination-buttons button {
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px solid #dce5ef;
+
+    border-radius: 5px;
+
+    background: white;
+
+    color: #71849a;
+
+    font-size: 10px;
+
+    cursor: pointer;
+}
+
+
+.pagination-buttons button:hover {
+
+    background: #eaf4ff;
+
+    color: #0b5db7;
+}
+
+
+.pagination-buttons button.active {
+
+    border-color: #0b5db7;
+
+    background: #0b5db7;
+
+    color: white;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1100px) {
+
+    .hotspot-filters {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .hotspot-filters {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .hotspot-welcome {
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .hotspot-pagination {
+
+        gap: 10px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 15px 20px;
+
+    }
+
+}

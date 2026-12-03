@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MethaneVision AI | Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="css/dashboard.css"
+    >
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================= -->
+    <!-- SIDEBAR -->
+    <!-- ============================= -->
+
+    <aside class="sidebar">
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    MethaneVision <span>AI</span>
+                </h2>
+
+                <p>
+                    Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- NAVIGATION -->
+        <!-- ============================= -->
+
+        <nav class="sidebar-nav">
+
+            <!-- HOME -->
+
+            <a
+                href="dashboard.html"
+                class="nav-item active"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+
+            <!-- SATELLITE IMAGERY -->
+
+            <a
+                href="satellite.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-satellite"></i>
+
+                <span>
+                    Satellite Imagery
+                </span>
+
+            </a>
+
+
+            <!-- HOTSPOT DETECTION -->
+
+            <a
+                href="hotspot.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-crosshairs"></i>
+
+                <span>
+                    Hotspot Detection
+                </span>
+
+            </a>
+
+
+            <!-- ANALYSIS -->
+
+            <a
+                href="analysis.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <span>
+                    Analysis
+                </span>
+
+            </a>
+
+
+            <!-- REPORTS -->
+
+            <a
+                href="reports.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+
+            <!-- ALERTS -->
+
+            <a
+                href="alerts.html"
+                class="nav-item notification-link"
+            >
+
+                <i class="fa-solid fa-bell"></i>
+
+                <span>
+                    Alerts
+                </span>
+
+                <span class="nav-badge" id="sidebarAlertBadge">
+                    --
+                </span>
+
+            </a>
+
+
+            <!-- SETTINGS -->
+
+            <a
+                href="settings.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- ============================= -->
+        <!-- SIDEBAR BOTTOM -->
+        <!-- ============================= -->
+
+        <div class="sidebar-bottom">
+
+            <!-- ENVIRONMENT BOX -->
+
+            <div class="environment-box">
+
+                <div class="environment-icon">
+
+                    <i class="fa-solid fa-earth-americas"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Environmental
+                    </strong>
+
+                    <small>
+                        Intelligence Platform
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <button
+                class="logout-btn"
+                id="logoutBtn"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ============================= -->
+    <!-- MAIN AREA -->
+    <!-- ============================= -->
+
+    <main class="main-content">
+
+
+        <!-- ============================= -->
+        <!-- TOP HEADER -->
+        <!-- ============================= -->
+
+        <header class="topbar">
+
+            <div class="mobile-menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </div>
+
+
+            <div class="page-title">
+
+                <span>
+                    Environmental Intelligence
+                </span>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="icon-btn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot" id="topNotificationDot">
+                        --
+                    </span>
+
+                </button>
+
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <strong id="userName">
+                            Researcher
+                        </strong>
+
+                        <span>
+                            Environmental Analyst
+                        </span>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ============================= -->
+        <!-- PAGE CONTENT -->
+        <!-- ============================= -->
+
+        <section class="dashboard-content">
+
+
+            <!-- ============================= -->
+            <!-- WELCOME SECTION -->
+            <!-- ============================= -->
+
+            <section class="welcome-section">
+
+                <div class="welcome-text">
+
+                    <span class="section-label">
+                        SATELLITE-BASED MONITORING
+                    </span>
+
+                    <h2>
+                        Detect Methane.
+                        <span>
+                            Protect Our Planet.
+                        </span>
+                    </h2>
+
+                    <p>
+                        Monitor potential methane emissions,
+                        analyze environmental data and identify
+                        high-risk areas using AI-powered analysis.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="analysisBtn"
+                    >
+
+                        <i
+                            class="fa-solid fa-magnifying-glass-chart"
+                        ></i>
+
+                        Start Analysis
+
+                    </button>
+
+
+                    <button
+                        class="secondary-btn"
+                        id="reportBtn"
+                    >
+
+                        <i
+                            class="fa-regular fa-file-lines"
+                        ></i>
+
+                        View Reports
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ============================= -->
+            <section class="workflow-guide" aria-labelledby="workflowTitle">
+                <div class="workflow-heading">
+                    <div>
+                        <span class="section-label">FIELD WORKFLOW</span>
+                        <h2 id="workflowTitle">From satellite data to response</h2>
+                    </div>
+                    <a class="workflow-settings-link" href="settings.html">Settings <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="workflow-steps">
+                    <a class="workflow-step" href="satellite.html">
+                        <span class="workflow-number">01</span>
+                        <span class="workflow-step-copy"><strong>Explore imagery</strong><small>Review Sentinel-2 observations</small></span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a class="workflow-step" href="analysis.html">
+                        <span class="workflow-number">02</span>
+                        <span class="workflow-step-copy"><strong>Select area &amp; analyze</strong><small>Choose an observation and run AI</small></span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a class="workflow-step" href="hotspot.html">
+                        <span class="workflow-number">03</span>
+                        <span class="workflow-step-copy"><strong>Review hotspots</strong><small>Inspect saved anomaly results</small></span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a class="workflow-step" href="alerts.html">
+                        <span class="workflow-number">04</span>
+                        <span class="workflow-step-copy"><strong>Review alerts</strong><small>Track anomaly notifications</small></span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a class="workflow-step" href="reports.html">
+                        <span class="workflow-number">05</span>
+                        <span class="workflow-step-copy"><strong>Generate reports</strong><small>Record results and decisions</small></span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- KPI CARDS -->
+            <!-- ============================= -->
+
+            <section class="stats-grid">
+
+
+                <!-- CARD 1 -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon red">
+
+                            <i class="fa-solid fa-fire"></i>
+
+                        </div>
+
+                        <span class="stat-status">
+                            This Week
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Total Hotspots Detected
+                    </p>
+
+                    <h3 id="dashTotalHotspots">
+                        --
+                    </h3>
+
+                    <div class="stat-change down">
+
+                        <i class="fa-solid fa-arrow-down"></i>
+
+                        40%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CARD 2 -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon green">
+
+                            <i class="fa-solid fa-leaf"></i>
+
+                        </div>
+
+                        <span class="stat-status">
+                            Monitored
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Total Area Monitored
+                    </p>
+
+                    <h3 id="dashTotalArea">
+                        --
+                        <small>
+                            km²
+                        </small>
+                    </h3>
+
+                    <div class="stat-change up">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                        12%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CARD 3 -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue">
+
+                            <i class="fa-solid fa-cloud"></i>
+
+                        </div>
+
+                        <span class="stat-status">
+                            Estimated
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Methane Emissions
+                    </p>
+
+                    <h3 id="dashMethaneEmissions">
+                        --
+                        <small>
+                            tons/hr
+                        </small>
+                    </h3>
+
+                    <div class="stat-change down">
+
+                        <i class="fa-solid fa-arrow-down"></i>
+
+                        28%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CARD 4 -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon purple">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <span class="stat-status">
+                            AI Model
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Avg. Confidence Score
+                    </p>
+
+                    <h3 id="dashAvgConfidence">
+                        --%
+                    </h3>
+
+                    <div class="stat-change up">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                        9%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ============================= -->
+            <!-- MAIN GRID -->
+            <!-- ============================= -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- ============================= -->
+                <!-- LEFT COLUMN -->
+                <!-- ============================= -->
+
+                <div class="left-column">
+
+
+                    <!-- MONITORING OVERVIEW -->
+
+                    <div class="panel overview-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    ANALYSIS OVERVIEW
+                                </span>
+
+                                <h3>
+                                    Methane Monitoring Status
+                                </h3>
+
+                            </div>
+
+                            <button class="more-btn">
+
+                                <i class="fa-solid fa-ellipsis"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="monitoring-content">
+
+
+                            <div class="monitoring-circle">
+
+                                <div class="circle-inner">
+
+                                    <strong>
+                                        87%
+                                    </strong>
+
+                                    <span>
+                                        Confidence
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="monitoring-details">
+
+
+                                <div class="monitor-item">
+
+                                    <div class="monitor-icon blue">
+
+                                        <i
+                                            class="fa-solid fa-location-dot"
+                                        ></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            12
+                                        </strong>
+
+                                        <span>
+                                            Potential Hotspots
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="monitor-item">
+
+                                    <div class="monitor-icon green">
+
+                                        <i
+                                            class="fa-solid fa-circle-check"
+                                        ></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            38
+                                        </strong>
+
+                                        <span>
+                                            Areas Analyzed
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="monitor-item">
+
+                                    <div class="monitor-icon orange">
+
+                                        <i
+                                            class="fa-solid fa-clock"
+                                        ></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            2.4 hrs
+                                        </strong>
+
+                                        <span>
+                                            Analysis Time
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- TREND CHART -->
+
+                    <div class="panel chart-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    EMISSION ANALYTICS
+                                </span>
+
+                                <h3>
+                                    Methane Emissions Trend
+                                </h3>
+
+                            </div>
+
+
+                            <select
+                                id="trendPeriod"
+                                class="period-select"
+                            >
+
+                                <option>
+                                    Last 7 Days
+                                </option>
+
+                                <option>
+                                    Last 30 Days
+                                </option>
+
+                                <option>
+                                    Last 90 Days
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="chart-wrapper">
+
+                            <canvas id="emissionChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="panel quick-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    WORKSPACE
+                                </span>
+
+                                <h3>
+                                    Quick Actions
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+
+                            <button class="quick-card">
+
+                                <div class="quick-icon">
+
+                                    <i
+                                        class="fa-solid fa-crosshairs"
+                                    ></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Detect Hotspots
+                                    </strong>
+
+                                    <span>
+                                        Analyze satellite data
+                                    </span>
+
+                                </div>
+
+                                <i
+                                    class="fa-solid fa-arrow-right"
+                                ></i>
+
+                            </button>
+
+
+
+                            <button class="quick-card">
+
+                                <div class="quick-icon">
+
+                                    <i
+                                        class="fa-solid fa-chart-line"
+                                    ></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Run Analysis
+                                    </strong>
+
+                                    <span>
+                                        Compare emission trends
+                                    </span>
+
+                                </div>
+
+                                <i
+                                    class="fa-solid fa-arrow-right"
+                                ></i>
+
+                            </button>
+
+
+
+                            <button class="quick-card">
+
+                                <div class="quick-icon">
+
+                                    <i
+                                        class="fa-solid fa-file-pdf"
+                                    ></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Generate Report
+                                    </strong>
+
+                                    <span>
+                                        Create analysis report
+                                    </span>
+
+                                </div>
+
+                                <i
+                                    class="fa-solid fa-arrow-right"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- RIGHT COLUMN -->
+                <!-- ============================= -->
+
+                <div class="right-column">
+
+
+                    <!-- RECENT ALERTS -->
+
+                    <div class="panel alerts-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    MONITORING
+                                </span>
+
+                                <h3>
+                                    Recent Alerts
+                                </h3>
+
+                            </div>
+
+                            <button
+                                class="view-all"
+                                id="viewAlerts"
+                            >
+
+                                View All
+
+                                <i
+                                    class="fa-solid fa-arrow-right"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="alert-list" id="dashAlertList">
+
+
+                            <!-- ALERT 1 -->
+
+                            <div class="alert-item">
+
+                                <div class="alert-icon high">
+
+                                    <i
+                                        class="fa-solid fa-fire"
+                                    ></i>
+
+                                </div>
+
+                                <div class="alert-content">
+
+                                    <div class="alert-title-row">
+
+                                        <strong>
+                                            High Methane Emission
+                                        </strong>
+
+                                        <span class="severity high">
+                                            High
+                                        </span>
+
+                                    </div>
+
+                                    <p>
+                                        Permian Basin, USA
+                                    </p>
+
+                                    <div class="alert-meta">
+
+                                        Confidence 92%
+
+                                        <span>
+                                            •
+                                        </span>
+
+                                        3.4 tons/hr
+
+                                    </div>
+
+                                    <small>
+                                        2 hours ago
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- ALERT 2 -->
+
+                            <div class="alert-item">
+
+                                <div class="alert-icon medium">
+
+                                    <i
+                                        class="fa-solid fa-triangle-exclamation"
+                                    ></i>
+
+                                </div>
+
+                                <div class="alert-content">
+
+                                    <div class="alert-title-row">
+
+                                        <strong>
+                                            Emission Anomaly
+                                        </strong>
+
+                                        <span class="severity medium">
+                                            Medium
+                                        </span>
+
+                                    </div>
+
+                                    <p>
+                                        Alberta, Canada
+                                    </p>
+
+                                    <div class="alert-meta">
+
+                                        Confidence 78%
+
+                                        <span>
+                                            •
+                                        </span>
+
+                                        1.8 tons/hr
+
+                                    </div>
+
+                                    <small>
+                                        5 hours ago
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- ALERT 3 -->
+
+                            <div class="alert-item">
+
+                                <div class="alert-icon medium">
+
+                                    <i
+                                        class="fa-solid fa-location-dot"
+                                    ></i>
+
+                                </div>
+
+                                <div class="alert-content">
+
+                                    <div class="alert-title-row">
+
+                                        <strong>
+                                            New Hotspot Identified
+                                        </strong>
+
+                                        <span class="severity medium">
+                                            Medium
+                                        </span>
+
+                                    </div>
+
+                                    <p>
+                                        Gulf of Mexico, USA
+                                    </p>
+
+                                    <div class="alert-meta">
+
+                                        Confidence 65%
+
+                                        <span>
+                                            •
+                                        </span>
+
+                                        1.2 tons/hr
+
+                                    </div>
+
+                                    <small>
+                                        8 hours ago
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- ALERT 4 -->
+
+                            <div class="alert-item">
+
+                                <div class="alert-icon low">
+
+                                    <i
+                                        class="fa-solid fa-arrow-trend-down"
+                                    ></i>
+
+                                </div>
+
+                                <div class="alert-content">
+
+                                    <div class="alert-title-row">
+
+                                        <strong>
+                                            Emission Reduction
+                                        </strong>
+
+                                        <span class="severity low">
+                                            Low
+                                        </span>
+
+                                    </div>
+
+                                    <p>
+                                        Texas, USA
+                                    </p>
+
+                                    <div class="alert-meta">
+
+                                        Confidence 88%
+
+                                        <span>
+                                            •
+                                        </span>
+
+                                        0.6 tons/hr
+
+                                    </div>
+
+                                    <small>
+                                        12 hours ago
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SYSTEM STATUS -->
+
+                    <div class="panel system-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    SYSTEM
+                                </span>
+
+                                <h3>
+                                    Platform Status
+                                </h3>
+
+                            </div>
+
+                            <span class="online-status">
+
+                                <span></span>
+
+                                Operational
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="system-list">
+
+
+                            <div class="system-row">
+
+                                <div>
+
+                                    <i
+                                        class="fa-solid fa-brain"
+                                    ></i>
+
+                                    AI Detection Engine
+
+                                </div>
+
+                                <span>
+                                    Online
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="system-row">
+
+                                <div>
+
+                                    <i
+                                        class="fa-solid fa-database"
+                                    ></i>
+
+                                    Data Processing
+
+                                </div>
+
+                                <span>
+                                    Online
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="system-row">
+
+                                <div>
+
+                                    <i
+                                        class="fa-solid fa-satellite"
+                                    ></i>
+
+                                    Satellite Data
+
+                                </div>
+
+                                <span>
+                                    Ready
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- INFO CARD -->
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-leaf"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Cleaner Air. Safer Planet.
+                            </strong>
+
+                            <p>
+                                Use AI-powered environmental
+                                intelligence to identify potential
+                                methane emission sources.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- FOOTER -->
+        <!-- ============================= -->
+
+        <footer class="dashboard-footer">
+
+            <div>
+
+                <i class="fa-solid fa-leaf"></i>
+
+                MethaneVision AI
+
+            </div>
+
+            <span>
+
+                Satellite Data&nbsp;&nbsp;•&nbsp;&nbsp;
+                AI Analysis&nbsp;&nbsp;•&nbsp;&nbsp;
+                A Cleaner Tomorrow
+
+            </span>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+    <script type="module" src="js/theme.js"></script>
+
+    <script
+        type="module"
+        src="js/dashboard.js"
+    ></script>
+
+
+</body>
+
+</html>

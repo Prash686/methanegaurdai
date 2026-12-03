@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MethaneVision AI | Hotspot Detection</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- SAME DASHBOARD CSS -->
+    <link
+        rel="stylesheet"
+        href="css/dashboard.css"
+    >
+
+    <!-- HOTSPOT ONLY CSS -->
+    <link
+        rel="stylesheet"
+        href="css/hotspot.css"
+    >
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- SIDEBAR - SAME AS DASHBOARD -->
+    <!-- ================================================= -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    MethaneVision <span>AI</span>
+                </h2>
+
+                <p>
+                    Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+
+            <a
+                href="satellite.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-satellite"></i>
+                <span>Satellite Imagery</span>
+            </a>
+
+
+            <a
+                href="hotspot.html"
+                class="nav-item active"
+            >
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Hotspot Detection</span>
+            </a>
+
+
+            <a
+                href="analysis.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analysis</span>
+            </a>
+
+
+            <a
+                href="reports.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+
+            <a
+                href="alerts.html"
+                class="nav-item notification-link"
+            >
+
+                <i class="fa-solid fa-bell"></i>
+
+                <span>Alerts</span>
+
+                <span class="nav-badge" id="sidebarAlertBadge">
+                    --
+                </span>
+
+            </a>
+
+
+            <a
+                href="settings.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="environment-box">
+
+                <div class="environment-icon">
+
+                    <i class="fa-solid fa-earth-americas"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Environmental
+                    </strong>
+
+                    <small>
+                        Intelligence Platform
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="logout-btn"
+                id="logoutBtn"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ================================================= -->
+    <!-- MAIN -->
+    <!-- ================================================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR - SAME AS DASHBOARD -->
+
+        <header class="topbar">
+
+
+            <div class="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+
+            <div class="page-title">
+
+                <span>
+                    Environmental Intelligence
+                </span>
+
+                <h1>
+                    Hotspot Detection
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <button class="icon-btn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot" id="topNotificationDot">
+                        --
+                    </span>
+
+                </button>
+
+
+                <div class="user-profile">
+
+
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <strong id="userName">
+                            Researcher
+                        </strong>
+
+                        <span>
+                            Environmental Analyst
+                        </span>
+
+                    </div>
+
+
+                    <i
+                        class="fa-solid fa-chevron-down profile-arrow"
+                    ></i>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ================================================= -->
+        <!-- CONTENT -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-content hotspot-content">
+
+
+            <!-- PAGE INTRO -->
+
+            <section class="welcome-section hotspot-welcome">
+
+
+                <div class="welcome-text">
+
+                    <span class="section-label">
+                        AI-POWERED DETECTION
+                    </span>
+
+
+                    <h2>
+                        Methane Emission
+                        <span>Hotspots.</span>
+                    </h2>
+
+
+                    <p>
+                        Identify potential methane emission hotspots
+                        using satellite imagery, spectral analysis
+                        and AI-powered environmental intelligence.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="scanBtn"
+                    >
+
+                        <i class="fa-solid fa-satellite-dish"></i>
+
+                        Start Detection
+
+                    </button>
+
+
+                    <button
+                        class="secondary-btn"
+                        id="exportBtn"
+                    >
+
+                        <i class="fa-regular fa-file-lines"></i>
+
+                        Export Results
+
+                    </button>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- KPI CARDS - SAME DASHBOARD STYLE -->
+            <!-- ================================================= -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+
+                        <span class="stat-status">
+                            This Week
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Total Hotspots Detected
+                    </p>
+
+                    <h3 id="statTotalHotspots">
+                        --
+                    </h3>
+
+                    <div class="stat-change down">
+
+                        <i class="fa-solid fa-arrow-down"></i>
+
+                        40%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+
+                        <span class="stat-status">
+                            High Risk
+                        </span>
+
+                    </div>
+
+                    <p>
+                        High Severity Hotspots
+                    </p>
+
+                    <h3 id="statHighSeverity">
+                        --
+                    </h3>
+
+                    <div class="stat-change up">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                        8%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+
+                        <span class="stat-status">
+                            Monitored
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Area Analyzed
+                    </p>
+
+                    <h3 id="statAreaAnalyzed">
+                        --
+                        <small>km²</small>
+                    </h3>
+
+                    <div class="stat-change up">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                        12%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <span class="stat-status">
+                            AI Model
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Avg. Confidence
+                    </p>
+
+                    <h3 id="statAvgConfidence">
+                        --%
+                    </h3>
+
+                    <div class="stat-change up">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                        9%
+
+                        <span>
+                            vs. last 7 days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- FILTER + LIST PANEL -->
+            <!-- ================================================= -->
+
+            <section class="panel hotspot-panel">
+
+
+                <!-- HEADER -->
+
+                <div class="panel-header hotspot-panel-header">
+
+
+                    <div>
+
+                        <span class="panel-label">
+                            DETECTION RESULTS
+                        </span>
+
+                        <h3>
+                            Detected Methane Hotspots
+                        </h3>
+
+                    </div>
+
+
+                    <!-- FIXED LIST VIEW -->
+                    <div class="fixed-list-view">
+
+                        <i class="fa-solid fa-list"></i>
+
+                        List View
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FILTER BAR -->
+
+                <div class="hotspot-filters">
+
+
+                    <div class="filter-item">
+
+                        <label>
+                            Search Location
+                        </label>
+
+                        <div class="filter-input">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search location..."
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="filter-item">
+
+                        <label>
+                            Severity
+                        </label>
+
+                        <select id="severityFilter">
+
+                            <option value="all">
+                                All Severity
+                            </option>
+
+                            <option value="high">
+                                High
+                            </option>
+
+                            <option value="medium">
+                                Medium
+                            </option>
+
+                            <option value="low">
+                                Low
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="filter-item">
+
+                        <label>
+                            Date Range
+                        </label>
+
+                        <select id="dateFilter">
+
+                            <option value="7">
+                                Last 7 Days
+                            </option>
+
+                            <option value="30">
+                                Last 30 Days
+                            </option>
+
+                            <option value="90">
+                                Last 90 Days
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <button
+                        class="filter-clear"
+                        id="clearFilters"
+                    >
+
+                        Clear Filters
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- LIST -->
+                <!-- ================================================= -->
+
+                <div class="hotspot-list" id="hotspotList">
+
+
+                    <!-- ITEM 1 -->
+
+                    <div
+                        class="hotspot-row"
+                        data-severity="high"
+                    >
+
+
+                        <div class="hotspot-number">
+                            01
+                        </div>
+
+
+                        <div class="hotspot-location">
+
+
+                            <div class="hotspot-icon high-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Permian Basin
+                                </strong>
+
+                                <span>
+                                    34.0522, -118.2437
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Detected
+                            </span>
+
+                            <strong>
+                                Apr 26, 2025
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Emission Rate
+                            </span>
+
+                            <strong>
+                                3.4 tons/hr
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-confidence">
+
+                            <span>
+                                92%
+                            </span>
+
+                            <div class="confidence-bar">
+
+                                <div style="width:92%"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="severity-badge high">
+                            High
+                        </span>
+
+
+                        <div class="source-type">
+
+                            <span>
+                                Source
+                            </span>
+
+                            <strong>
+                                Industrial Facility
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="view-btn"
+                            onclick="viewHotspot('Permian Basin')"
+                        >
+
+                            View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- ITEM 2 -->
+
+                    <div
+                        class="hotspot-row"
+                        data-severity="medium"
+                    >
+
+
+                        <div class="hotspot-number">
+                            02
+                        </div>
+
+
+                        <div class="hotspot-location">
+
+
+                            <div class="hotspot-icon medium-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Alberta
+                                </strong>
+
+                                <span>
+                                    36.7783, -119.4179
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Detected
+                            </span>
+
+                            <strong>
+                                Apr 25, 2025
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Emission Rate
+                            </span>
+
+                            <strong>
+                                2.1 tons/hr
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-confidence">
+
+                            <span>
+                                78%
+                            </span>
+
+                            <div class="confidence-bar">
+
+                                <div style="width:78%"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="severity-badge medium">
+                            Medium
+                        </span>
+
+
+                        <div class="source-type">
+
+                            <span>
+                                Source
+                            </span>
+
+                            <strong>
+                                Oil & Gas
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="view-btn"
+                            onclick="viewHotspot('Alberta')"
+                        >
+
+                            View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- ITEM 3 -->
+
+                    <div
+                        class="hotspot-row"
+                        data-severity="medium"
+                    >
+
+
+                        <div class="hotspot-number">
+                            03
+                        </div>
+
+
+                        <div class="hotspot-location">
+
+
+                            <div class="hotspot-icon medium-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Colorado Basin
+                                </strong>
+
+                                <span>
+                                    34.8419, -106.6056
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Detected
+                            </span>
+
+                            <strong>
+                                Apr 24, 2025
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Emission Rate
+                            </span>
+
+                            <strong>
+                                1.8 tons/hr
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-confidence">
+
+                            <span>
+                                65%
+                            </span>
+
+                            <div class="confidence-bar">
+
+                                <div style="width:65%"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="severity-badge medium">
+                            Medium
+                        </span>
+
+
+                        <div class="source-type">
+
+                            <span>
+                                Source
+                            </span>
+
+                            <strong>
+                                Processing Plant
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="view-btn"
+                            onclick="viewHotspot('Colorado Basin')"
+                        >
+
+                            View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- ITEM 4 -->
+
+                    <div
+                        class="hotspot-row"
+                        data-severity="low"
+                    >
+
+
+                        <div class="hotspot-number">
+                            04
+                        </div>
+
+
+                        <div class="hotspot-location">
+
+
+                            <div class="hotspot-icon low-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    California
+                                </strong>
+
+                                <span>
+                                    37.7749, -122.4194
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Detected
+                            </span>
+
+                            <strong>
+                                Apr 23, 2025
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Emission Rate
+                            </span>
+
+                            <strong>
+                                0.6 tons/hr
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-confidence">
+
+                            <span>
+                                48%
+                            </span>
+
+                            <div class="confidence-bar">
+
+                                <div style="width:48%"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="severity-badge low">
+                            Low
+                        </span>
+
+
+                        <div class="source-type">
+
+                            <span>
+                                Source
+                            </span>
+
+                            <strong>
+                                Landfill
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="view-btn"
+                            onclick="viewHotspot('California')"
+                        >
+
+                            View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- ITEM 5 -->
+
+                    <div
+                        class="hotspot-row"
+                        data-severity="low"
+                    >
+
+
+                        <div class="hotspot-number">
+                            05
+                        </div>
+
+
+                        <div class="hotspot-location">
+
+
+                            <div class="hotspot-icon low-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Texas
+                                </strong>
+
+                                <span>
+                                    32.7157, -117.1611
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Detected
+                            </span>
+
+                            <strong>
+                                Apr 22, 2025
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-data">
+
+                            <span>
+                                Emission Rate
+                            </span>
+
+                            <strong>
+                                0.4 tons/hr
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hotspot-confidence">
+
+                            <span>
+                                32%
+                            </span>
+
+                            <div class="confidence-bar">
+
+                                <div style="width:32%"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="severity-badge low">
+                            Low
+                        </span>
+
+
+                        <div class="source-type">
+
+                            <span>
+                                Source
+                            </span>
+
+                            <strong>
+                                Agricultural Area
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="view-btn"
+                            onclick="viewHotspot('Texas')"
+                        >
+
+                            View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PAGINATION -->
+
+                <div class="hotspot-pagination">
+
+
+                    <span>
+                        Showing 1–5 of 12 hotspots
+                    </span>
+
+
+                    <div class="pagination-buttons">
+
+                        <button>
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <button class="active">
+                            1
+                        </button>
+
+                        <button>
+                            2
+                        </button>
+
+                        <button>
+                            3
+                        </button>
+
+                        <button>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <div>
+
+                <i class="fa-solid fa-leaf"></i>
+
+                MethaneVision AI
+
+            </div>
+
+
+            <span>
+
+                Satellite Data&nbsp;&nbsp;•&nbsp;&nbsp;
+                AI Analysis&nbsp;&nbsp;•&nbsp;&nbsp;
+                A Cleaner Tomorrow
+
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/hotspot.js"></script>
+
+</body>
+
+</html>

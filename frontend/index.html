@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MethaneGuard AI - Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #071522;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SIDE */
+
+        .left {
+            width: 55%;
+            padding: 60px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            background:
+                linear-gradient(rgba(4, 18, 30, 0.78), rgba(4, 18, 30, 0.88)),
+                url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1400&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #1597e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h1 {
+            font-size: 28px;
+        }
+
+        .brand span {
+            color: #35b9ff;
+        }
+
+        .brand p {
+            margin-top: 5px;
+            color: #b9c9d4;
+            font-size: 14px;
+        }
+
+        .hero {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-size: 46px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #35b9ff;
+        }
+
+        .hero p {
+            color: #c7d4dc;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: flex;
+            gap: 35px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            color: #dce8ee;
+            font-size: 14px;
+        }
+
+        .feature strong {
+            display: block;
+            font-size: 25px;
+            color: #35b9ff;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            color: #8296a5;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* RIGHT SIDE */
+
+        .right {
+            width: 45%;
+            background: #f7f9fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card h2 {
+            color: #132532;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #71808a;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #344550;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d5dde2;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .input-group input:focus {
+            border-color: #1597e5;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0 25px;
+            font-size: 13px;
+        }
+
+        .options label {
+            color: #63727c;
+        }
+
+        .options a {
+            color: #1597e5;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #1597e5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #087fc5;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #9aa7ae;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: #dce2e6;
+            flex: 1;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5dde2;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #344550;
+        }
+
+        .google-btn:hover {
+            background: #f3f6f8;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #71808a;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #1597e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            color: #d33;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+
+            .container {
+                flex-direction: column;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .left {
+                min-height: 450px;
+                padding: 35px;
+            }
+
+            .hero h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT -->
+
+        <section class="left">
+
+            <div class="brand">
+
+                <div class="logo">◒</div>
+
+                <div>
+                    <h1>MethaneGuard <span>AI</span></h1>
+
+                    <p>
+                        Satellite-Based Methane Detection & Monitoring System
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="hero">
+
+                <h2>
+                    Detect Methane.<br>
+                    <span>Protect Our Planet.</span>
+                </h2>
+
+                <p>
+                    Using AI and satellite imagery to detect, analyze
+                    and monitor potential methane emission hotspots
+                    for a cleaner and safer planet.
+                </p>
+
+
+                <div class="features">
+
+                    <div class="feature">
+                        <strong>🛰</strong>
+                        Satellite<br>
+                        Imagery
+                    </div>
+
+                    <div class="feature">
+                        <strong>🧠</strong>
+                        AI-Powered<br>
+                        Detection
+                    </div>
+
+                    <div class="feature">
+                        <strong>◎</strong>
+                        Hotspot<br>
+                        Analysis
+                    </div>
+
+                    <div class="feature">
+                        <strong>🌱</strong>
+                        Cleaner<br>
+                        Tomorrow
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+                SATELLITE DATA • AI ANALYSIS • A GREENER PLANET
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT -->
+
+        <section class="right">
+
+            <div class="login-card">
+
+                <h2>Welcome Back</h2>
+
+                <p class="subtitle">
+                    Sign in to your Environmental Analyst account
+                </p>
+
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="options">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="remember"
+                            >
+                            Remember me
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                    >
+                        Login →
+                    </button>
+
+                </form>
+
+
+                <div class="divider">
+                    OR
+                </div>
+
+
+                <button
+                    class="google-btn"
+                    id="googleLogin"
+                >
+                    Continue with Google
+                </button>
+
+
+                <p class="register">
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Register
+                    </a>
+
+                </p>
+
+
+                <p id="message"></p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- Firebase Login JavaScript -->
+
+    <script type="module">
+
+        import { auth } from "./js/firebase-config.js";
+
+        import {
+            signInWithEmailAndPassword,
+            GoogleAuthProvider,
+            signInWithPopup,
+            sendPasswordResetEmail
+        } from
+        "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const message =
+            document.getElementById("message");
+
+
+        /*
+         * =====================================================
+         * FIREBASE TOKEN → FASTAPI VERIFICATION
+         * =====================================================
+         */
+
+        async function verifyWithBackend(user) {
+
+            try {
+
+                // Get Firebase ID token
+                const idToken =
+                    await user.getIdToken(true);
+
+
+                // Send token to FastAPI
+                const response =
+                    await fetch(
+                        "http://127.0.0.1:8000/auth/verify",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                id_token: idToken
+                            })
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                                if (!response.ok) {
+                    throw new Error(
+                        data.detail || "Backend verification failed"
+                    );
+                }
+
+                console.log("Backend verification:", data);
+
+                return data;
+
+            } catch (error) {
+
+                console.error(
+                    "FastAPI verification error:",
+                    error
+                );
+
+                throw error;
+            }
+        }
+
+
+        // =====================================================
+        // EMAIL + PASSWORD LOGIN
+        // =====================================================
+
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+
+            try {
+
+                // Firebase login
+                const result =
+                    await signInWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+console.log("🔥 Firebase login successful:", result.user.email);
+
+                // Verify Firebase user with FastAPI
+                const backendUser =
+                    await verifyWithBackend(result.user);
+
+
+                console.log(
+                    "Authenticated user:",
+                    backendUser
+                );
+
+
+                message.style.color = "green";
+
+                message.textContent =
+                    "Login successful!";
+
+
+                // Redirect to dashboard
+                setTimeout(() => {
+
+                    window.location.href =
+                        "dashboard.html";
+
+                }, 800);
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                message.style.color = "red";
+
+              message.textContent =
+                    "Error: " + error.message;
+
+            }
+
+        });
+
+
+        // =====================================================
+        // GOOGLE LOGIN
+        // =====================================================
+
+        document
+            .getElementById("googleLogin")
+            .addEventListener("click", async () => {
+
+                try {
+
+                    const provider =
+                        new GoogleAuthProvider();
+
+
+                    // Firebase Google login
+                    const result =
+                        await signInWithPopup(
+                            auth,
+                            provider
+                        );
+
+
+                    // Verify Firebase user with FastAPI
+                    const backendUser =
+                        await verifyWithBackend(result.user);
+
+
+                    console.log(
+                        "Google authenticated user:",
+                        backendUser
+                    );
+
+
+                    message.style.color = "green";
+
+                    message.textContent =
+                        "Google login successful!";
+
+
+                    // Redirect
+                    setTimeout(() => {
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    }, 800);
+
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    message.style.color = "red";
+
+                    message.textContent =
+                        "Google login failed.";
+
+                }
+
+            });
+
+
+        // =====================================================
+        // PASSWORD RESET
+        // =====================================================
+
+        document
+            .getElementById("forgotPassword")
+            .addEventListener("click", async (event) => {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById("email")
+                        .value
+                        .trim();
+
+
+                if (!email) {
+
+                    message.style.color = "red";
+
+                    message.textContent =
+                        "Enter your email first.";
+
+                    return;
+                }
+
+
+                try {
+
+                    await sendPasswordResetEmail(
+                        auth,
+                        email
+                    );
+
+
+                    message.style.color = "green";
+
+                    message.textContent =
+                        "Password reset email sent.";
+
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    message.style.color = "red";
+
+                    message.textContent =
+                        "Could not send reset email.";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

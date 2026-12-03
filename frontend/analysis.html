@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MethaneVision AI | Satellite Observation Configuration</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Core Theme CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Analysis Custom CSS -->
+    <link rel="stylesheet" href="css/analysis.css">
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="brand-text">
+                <h2>MethaneVision <span>AI</span></h2>
+                <p>Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="satellite.html" class="nav-item">
+                <i class="fa-solid fa-satellite"></i>
+                <span>Satellite Imagery</span>
+            </a>
+
+            <a href="hotspot.html" class="nav-item">
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Hotspot Detection</span>
+            </a>
+
+            <a href="analysis.html" class="nav-item active">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analysis</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="alerts.html" class="nav-item notification-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Alerts</span>
+                <span class="nav-badge" id="sidebarAlertBadge">4</span>
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="environment-box">
+                <div class="environment-icon">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div>
+                    <strong>Environmental</strong>
+                    <small>Intelligence Platform</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN CONTENT AREA
+    ===================================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div class="page-title">
+                <span>AI SPECTRAL WORKFLOW</span>
+                <h1>AI Analysis & Classification</h1>
+            </div>
+
+            <div class="topbar-right">
+                <a href="alerts.html" class="icon-btn" title="View Alerts" id="topAlertBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot" id="topNotificationDot">4</span>
+                </a>
+
+                <div class="user-profile" id="userProfileDropdown">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <strong id="userName">Researcher</strong>
+                        <span id="userRole">Environmental Analyst</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content analysis-page-content">
+
+            <!-- WELCOME / INTRO -->
+            <section class="welcome-section analysis-welcome">
+                <div class="welcome-text">
+                    <span class="section-label">COPERNICUS DATA SPACE &bull; SENTINEL-2 MULTISPECTRAL SCREENING</span>
+                    <h2>Multispectral <span>AI Anomaly Analysis</span></h2>
+                    <p>
+                        Screen Sentinel-2 Level-2A imagery using B02, B03, B04, and B08. Results are multispectral-pattern screening, not methane measurements. NDVI and NDWI are available; NDBI requires B11 SWIR and is not calculated.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <button class="primary-btn" id="openModelSpecsBtn">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Model Architecture</span>
+                    </button>
+
+                    <button class="secondary-btn" id="refreshHistoryBtn">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Refresh History</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STATS GRID -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <span class="stat-status">Trained Model</span>
+                    </div>
+                    <p>Random Forest Model</p>
+                    <h3 id="statTrees">300 <small>Trees</small></h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span id="statDatasetSummary">UNEP MARS-S2L Benchmark</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <span class="stat-status">Multiband</span>
+                    </div>
+                    <p>Feature Pipeline</p>
+                    <h3 id="statFeatures">27 <small>Features</small></h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-dna"></i>
+                        <span>Bands, Ratios & Indices</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <span class="stat-status">Verified Test</span>
+                    </div>
+                    <p>Benchmark Accuracy</p>
+                    <h3 id="statAccuracy">73.03%</h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span id="statPrecisionF1">Precision: 74.03% | F1: 73.55%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red" id="statusCardIcon">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                        </div>
+                        <span class="stat-status" id="statusCardTag">Status</span>
+                    </div>
+                    <p>Current Anomaly Probability</p>
+                    <h3 id="currentProbabilityDisplay">--%</h3>
+                    <div class="stat-change" id="currentPredictionBadgeContainer">
+                        <span class="badge badge-neutral" id="currentPredictionBadge">Ready for Input</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN WORKFLOW: INPUTS & PREDICTION OUTPUT -->
+            <div class="analysis-workflow-grid">
+
+                <!-- LEFT COLUMN: INPUT CONTROLS -->
+                <div class="panel workflow-input-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="panel-label">OBSERVATION INPUT</span>
+                            <h3>Satellite Observation Configuration</h3>
+                        </div>
+
+                        <!-- Mode tabs -->
+                        <div class="input-tabs">
+                            <button class="tab-btn active" data-tab="observation-tab">
+                                <i class="fa-solid fa-satellite"></i> Mining Area / Satellite Scenes
+                            </button>
+                            <button class="tab-btn" data-tab="bands-tab">
+                                <i class="fa-solid fa-wave-square"></i> Band Sliders
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: MINING AREA AND LIVE SATELLITE SCENES -->
+                    <div class="tab-pane active" id="observation-tab">
+                        <div class="area-fields-grid">
+                            <div class="form-group area-name-field">
+                                <label for="miningAreaSearch">Search Mining Area</label>
+                                <input id="miningAreaSearch" class="form-select" type="search"
+                                    placeholder="Enter a mining area name">
+                                <small class="field-help">Predefined mining-area lookup is not connected yet.</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="miningLocationSelect">Select Mining Location</label>
+                                <select id="miningLocationSelect" class="form-select">
+                                    <option value="custom">User-defined mining area</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="miningCountry">Country</label>
+                                <input id="miningCountry" class="form-select" type="text" autocomplete="country-name"
+                                    placeholder="Enter country">
+                            </div>
+                            <div class="form-group">
+                                <label for="miningType">Mining Type</label>
+                                <select id="miningType" class="form-select">
+                                    <option value="">Select type</option>
+                                    <option>Coal</option>
+                                    <option>Copper</option>
+                                    <option>Iron Ore</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="miningLatitude">Latitude</label>
+                                <input id="miningLatitude" class="form-select" type="number" min="-90" max="90"
+                                    step="any" placeholder="−90 to 90">
+                            </div>
+                            <div class="form-group">
+                                <label for="miningLongitude">Longitude</label>
+                                <input id="miningLongitude" class="form-select" type="number" min="-180" max="180"
+                                    step="any" placeholder="−180 to 180">
+                            </div>
+                        </div>
+
+                        <div class="observation-search-controls">
+                            <div class="form-group">
+                                <label for="sceneStartDate">From</label>
+                                <input id="sceneStartDate" class="form-select" type="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="sceneEndDate">To</label>
+                                <input id="sceneEndDate" class="form-select" type="date">
+                            </div>
+                            <div class="form-group cloud-filter">
+                                <label for="maxCloudCover">Maximum cloud coverage (%)</label>
+                                <input id="maxCloudCover" class="form-select" type="number" min="0" max="100"
+                                    step="1" value="15">
+                            </div>
+                            <button class="secondary-btn search-scenes-btn" id="searchScenesBtn" type="button">
+                                <i class="fa-solid fa-magnifying-glass"></i> Search latest scenes
+                            </button>
+                        </div>
+                        <p class="field-help aoi-help">Scene search uses a 0.02° bounding box centered on the entered coordinates.</p>
+                        <div class="scene-search-status" id="sceneSearchStatus" role="status" aria-live="polite">
+                            Enter a mining location and coordinates, then search Copernicus for suitable scenes.
+                        </div>
+
+                        <div class="observation-meta-card" id="observationMetaCard" aria-live="polite">
+                            <div class="meta-item"><span>Satellite Name</span><strong id="metaSatellite">Not searched</strong></div>
+                            <div class="meta-item"><span>Processing Level</span><strong id="metaProcessingLevel">Sentinel-2 Level-2A</strong></div>
+                            <div class="meta-item"><span>Scene ID</span><strong id="metaSceneId">--</strong></div>
+                            <div class="meta-item"><span>Observation Date</span><strong id="metaDate">--</strong></div>
+                            <div class="meta-item"><span>Cloud Coverage</span><strong id="metaCloudCover">--</strong></div>
+                            <div class="meta-item"><span>Sentinel-2 Tile ID</span><strong id="metaTile">--</strong></div>
+                            <div class="meta-item"><span>Data Source</span><strong id="metaDataSource">Copernicus Data Space</strong></div>
+                        </div>
+
+                        <div class="form-group patch-mode-group">
+                            <label>Patch Analysis Mode</label>
+                            <div class="radio-toggle-group">
+                                <label class="radio-card active">
+                                    <input type="radio" name="patchType" value="plume" checked>
+                                    <div class="radio-content">
+                                        <i class="fa-solid fa-crosshairs"></i>
+                                        <strong>Observation Patch</strong>
+                                        <small>Selected area for potential methane-related anomaly screening.</small>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="patchType" value="control">
+                                    <div class="radio-content">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <strong>Control Patch</strong>
+                                        <small>Local background reference area.</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: BAND SLIDERS -->
+                    <div class="tab-pane" id="bands-tab">
+                        <p class="tab-info">Illustrative manual test inputs only; these values are not satellite observations.</p>
+
+                        <div class="sliders-grid">
+                            <!-- B02 Blue -->
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span><i class="fa-solid fa-circle" style="color: #3b82f6;"></i> B02 – Blue</span>
+                                    <span class="slider-val" id="b02Val">1050</span>
+                                </div>
+                                <input type="range" id="b02Slider" min="500" max="3000" value="1050" step="10">
+                            </div>
+
+                            <!-- B03 Green -->
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span><i class="fa-solid fa-circle" style="color: #10b981;"></i> B03 – Green</span>
+                                    <span class="slider-val" id="b03Val">1020</span>
+                                </div>
+                                <input type="range" id="b03Slider" min="500" max="3000" value="1020" step="10">
+                            </div>
+
+                            <!-- B04 Red -->
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span><i class="fa-solid fa-circle" style="color: #ef4444;"></i> B04 – Red</span>
+                                    <span class="slider-val" id="b04Val">1040</span>
+                                </div>
+                                <input type="range" id="b04Slider" min="500" max="3000" value="1040" step="10">
+                            </div>
+
+                            <!-- B08 NIR -->
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span><i class="fa-solid fa-circle" style="color: #8b5cf6;"></i> B08 – Near Infrared</span>
+                                    <span class="slider-val" id="b08Val">1180</span>
+                                </div>
+                                <input type="range" id="b08Slider" min="500" max="3500" value="1180" step="10">
+                            </div>
+                        </div>
+
+                        <div class="preset-buttons" aria-label="Illustrative band presets">
+                            <button type="button" class="secondary-btn" data-preset="vegetation">Load Vegetation Surface</button>
+                            <button type="button" class="secondary-btn" data-preset="soil">Load Bare Mining Soil</button>
+                            <button type="button" class="secondary-btn" data-preset="water">Load Water Surface</button>
+                            <button type="button" class="secondary-btn" data-preset="reset">Reset Values</button>
+                        </div>
+
+                        <div class="indices-preview-bar">
+                            <div class="index-pill">
+                                <span>NDVI:</span>
+                                <strong id="previewNdvi">+0.063</strong>
+                            </div>
+                            <div class="index-pill">
+                                <span>NDWI:</span>
+                                <strong id="previewNdwi">-0.072</strong>
+                            </div>
+                            <div class="index-pill index-unavailable">
+                                <span>NDBI:</span>
+                                <strong>Requires B11 SWIR</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RUN PREDICTION BUTTON -->
+                    <div class="action-footer">
+                        <button class="primary-btn run-btn" id="runPredictionBtn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Run AI Anomaly Screening</span>
+                        </button>
+                        <p class="scientific-disclaimer-inline">Sentinel-2 is not a methane-specific sensor. Results represent AI-based screening of multispectral patterns associated with potential methane-related anomalies and require independent validation.</p>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: PREDICTION OUTPUT -->
+                <div class="panel workflow-output-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="panel-label">CLASSIFICATION OUTPUT</span>
+                            <h3>AI Model Anomaly Assessment</h3>
+                        </div>
+                        <span class="timestamp-tag" id="predictionTimestamp">Awaiting run</span>
+                    </div>
+
+                    <!-- RESULTS DISPLAY CARD -->
+                    <div class="results-card" id="resultsCard">
+                        <div class="result-header-status">
+                            <div class="result-icon-wrap" id="resultIconWrap">
+                                <i class="fa-solid fa-microchip" id="resultIcon"></i>
+                            </div>
+                            <div>
+                                <span class="result-category" id="resultCategory">AI MODEL PREDICTION</span>
+                                <h2 class="result-title" id="resultTitle">Ready for Analysis</h2>
+                                <p class="result-subtitle" id="resultSubtitle">
+                                    Search for a suitable Sentinel-2 scene or adjust illustrative manual test inputs.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- PROBABILITY METERS -->
+                        <div class="probability-section">
+                            <div class="meter-box">
+                                <div class="meter-label">
+                                    <span>Potential Anomaly Probability</span>
+                                    <strong id="anomalyProbText">0.0%</strong>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill red" id="anomalyProbFill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="meter-box">
+                                <div class="meter-label">
+                                    <span>Baseline / Control Probability</span>
+                                    <strong id="baselineProbText">0.0%</strong>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill green" id="baselineProbFill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="confidence-badge-row">
+                                <div class="conf-item">
+                                    <span>Model Confidence:</span>
+                                    <strong id="confidenceScoreText">--</strong>
+                                </div>
+                                <div class="conf-item">
+                                    <span>Observed Anomaly Status:</span>
+                                    <strong id="anomalyStatusText">Pending</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SCIENTIFIC DISCLAIMER BANNER -->
+                        <div class="scientific-disclaimer-box">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <strong>Scientific Sensor Disclaimer</strong>
+                                <p id="scientificDisclaimerText">
+                                    Sentinel-2 is not a methane-specific sensor. Results represent AI-based screening of multispectral patterns associated with potential methane-related anomalies and require independent validation.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- RESULT ACTIONS -->
+                        <div class="result-actions-row">
+                            <button class="primary-btn small-btn" id="saveAnalysisBtn" disabled>
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Save to History</span>
+                            </button>
+
+                            <button class="secondary-btn small-btn" id="generateReportFromAnalysisBtn" disabled>
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Generate Report</span>
+                            </button>
+
+                            <button class="secondary-btn small-btn" id="triggerAlertFromAnalysisBtn" disabled>
+                                <i class="fa-solid fa-bell"></i>
+                                <span>Trigger Alert</span>
+                            </button>
+
+                            <button class="secondary-btn small-btn" id="viewHotspotFromAnalysisBtn" disabled hidden>
+                                <i class="fa-solid fa-crosshairs"></i>
+                                <span>Save &amp; View Hotspot</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SPECTRAL SIGNATURE COMPARISON -->
+            <section class="panel signature-panel">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-label">SPECTRAL TELEMETRY</span>
+                        <h3 id="featuresSectionTitle">Multispectral Reflectance & Spectral Indices</h3>
+                    </div>
+                    <span class="tag-pill" id="featuresBandPill">Sentinel-2 MSI Bands (B02, B03, B04, B08)</span>
+                </div>
+
+                <div class="signature-grid">
+                    <div class="chart-container-box">
+                        <canvas id="spectralBandsChart" height="230"></canvas>
+                    </div>
+                    <div class="chart-container-box">
+                        <canvas id="spectralIndicesChart" height="230"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYSIS HISTORY TABLE -->
+            <section class="panel history-panel">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-label">HISTORICAL RECORDS</span>
+                        <h3>PostgreSQL Analysis History</h3>
+                    </div>
+
+                    <div class="history-controls">
+                        <input type="text" id="historySearchInput" placeholder="Search saved analyses..." class="table-search">
+                        <button class="filter-clear" id="clearHistorySearch">Clear</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Location & Country</th>
+                                <th>Sensor</th>
+                                <th>AI Classification</th>
+                                <th>Confidence</th>
+                                <th>Anomaly Prob.</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center" style="padding: 24px;">Loading analysis history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <div>
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>MethaneVision AI Platform</span>
+                </div>
+                <span>Satellite Multispectral &bull; UNEP MARS Alignment &bull; Environmental Intelligence</span>
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- =====================================================
+         MODEL ARCHITECTURE MODAL
+    ===================================================== -->
+    <div class="modal-backdrop" id="modelSpecsModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-microchip"></i> Random Forest Model Specifications</h3>
+                <button class="modal-close-btn" id="closeModelSpecsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <span>Algorithm</span>
+                        <strong id="modalAlgorithm">Random Forest (sklearn)</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Estimators (Trees)</span>
+                        <strong id="modalTrees">300 Trees</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Dataset / Benchmark</span>
+                        <strong id="modalDataset">UNEP-IMEO/MARS-S2L (1000 Samples)</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Split Strategy</span>
+                        <strong id="modalSplit">GroupShuffleSplit (Location / Scene component groups)</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Benchmark Accuracy</span>
+                        <strong class="highlight-text" id="modalAccuracy">73.03%</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Precision / Recall</span>
+                        <strong id="modalPrecisionRecall">74.03% / 73.08%</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>F1 Score / ROC-AUC</span>
+                        <strong id="modalF1">73.55% | ROC: 77.88%</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Features Enforced</span>
+                        <strong id="modalFeatures">27 Multi-Band Features (Exact Order)</strong>
+                    </div>
+                </div>
+
+                <h4 style="margin: 18px 0 10px 0; font-size: 14px; color: var(--text-dark);" id="modalFeaturesListTitle">
+                    Active Pipeline Features List (Exact Loading Sequence):
+                </h4>
+                <div class="feature-tags-list" id="featureTagsList">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div class="modal-notice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span id="modalNoticeText">
+                        The active Random Forest model is loaded dynamically from the backend dataset directory.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Auth & Analysis JS -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/analysis.js"></script>
+</body>
+</html>

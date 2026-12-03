@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MethaneVision AI | Environmental Reports</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Core Theme CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Reports Custom CSS -->
+    <link rel="stylesheet" href="css/reports.css">
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="brand-text">
+                <h2>MethaneVision <span>AI</span></h2>
+                <p>Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="satellite.html" class="nav-item">
+                <i class="fa-solid fa-satellite"></i>
+                <span>Satellite Imagery</span>
+            </a>
+
+            <a href="hotspot.html" class="nav-item">
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Hotspot Detection</span>
+            </a>
+
+            <a href="analysis.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analysis</span>
+            </a>
+
+            <a href="reports.html" class="nav-item active">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="alerts.html" class="nav-item notification-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Alerts</span>
+                <span class="nav-badge" id="sidebarAlertBadge">4</span>
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="environment-box">
+                <div class="environment-icon">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div>
+                    <strong>Environmental</strong>
+                    <small>Intelligence Platform</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN CONTENT AREA
+    ===================================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div class="page-title">
+                <span>COMPLIANCE & AUDIT</span>
+                <h1>Environmental Reports</h1>
+            </div>
+
+            <div class="topbar-right">
+                <a href="alerts.html" class="icon-btn" title="View Alerts" id="topAlertBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot" id="topNotificationDot">4</span>
+                </a>
+
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <strong id="userName">Researcher</strong>
+                        <span id="userRole">Environmental Analyst</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content reports-page-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section reports-welcome">
+                <div class="welcome-text">
+                    <span class="section-label">AUDIT & COMPLIANCE ARCHIVE</span>
+                    <h2>Methane Anomaly <span>Intelligence Reports</span></h2>
+                    <p>
+                        Generate, inspect, and export comprehensive environmental assessment dossiers correlated with
+                        UNEP MARS observation events and Sentinel-2 multispectral AI model classifications.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <button class="primary-btn" id="openGenerateModalBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Generate New Report</span>
+                    </button>
+
+                    <button class="secondary-btn" id="exportAllCsvBtn">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span>Export All (CSV)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STATS GRID -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <span class="stat-status">Archived</span>
+                    </div>
+                    <p>Total Reports</p>
+                    <h3 id="statTotalReports">--</h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Stored in PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <span class="stat-status">Critical</span>
+                    </div>
+                    <p>High Severity Reports</p>
+                    <h3 id="statHighSeverity">--</h3>
+                    <div class="stat-change down">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Priority Assessment</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <span class="stat-status">Monitored</span>
+                    </div>
+                    <p>Sectors Covered</p>
+                    <h3>Oil & Gas <small>+ Industrial</small></h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Global Basins</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="stat-status">AI Model</span>
+                    </div>
+                    <p>Mean Classification Conf.</p>
+                    <h3 id="statAvgConfidence">--%</h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Random Forest 300 Trees</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTER & SEARCH PANEL -->
+            <section class="panel filter-panel">
+                <div class="filter-bar-grid">
+                    <div class="filter-item search-item">
+                        <label><i class="fa-solid fa-magnifying-glass"></i> Search Reports</label>
+                        <input type="text" id="reportSearchInput" placeholder="Search by location, country, report code..." class="form-input">
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Severity</label>
+                        <select id="reportSeverityFilter" class="form-select">
+                            <option value="all">All Severities</option>
+                            <option value="high">High Severity</option>
+                            <option value="medium">Medium Severity</option>
+                            <option value="low">Low Severity</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Sort By</label>
+                        <select id="reportSortSelect" class="form-select">
+                            <option value="newest">Most Recent</option>
+                            <option value="confidence">Highest Confidence</option>
+                            <option value="location">Location Name</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item action-item">
+                        <label>&nbsp;</label>
+                        <button class="filter-clear" id="clearReportFilters">
+                            <i class="fa-solid fa-xmark"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORTS CARDS GRID -->
+            <section class="reports-grid" id="reportsGrid">
+                <!-- Dynamically loaded via JavaScript -->
+                <div class="loading-state-card">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading reports from PostgreSQL...</span>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <div>
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>MethaneVision AI Platform</span>
+                </div>
+                <span>Environmental Audits &bull; UNEP MARS Alignment &bull; Sentinel-2 Multispectral</span>
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- =====================================================
+         FULL REPORT MODAL (VIEWER & PRINTABLE DOSSIER)
+    ===================================================== -->
+    <div class="modal-backdrop" id="viewReportModal">
+        <div class="modal-card report-document-card">
+            <!-- Modal Actions Bar -->
+            <div class="document-top-actions">
+                <div class="doc-code-pill" id="docCodeHeader">RPT-2026-XXXX</div>
+                <div class="action-buttons-group">
+                    <button class="small-action-btn" id="printReportBtn" title="Print or Save as PDF">
+                        <i class="fa-solid fa-print"></i> Print / PDF
+                    </button>
+                    <button class="small-action-btn" id="downloadReportJsonBtn" title="Export as JSON">
+                        <i class="fa-solid fa-code"></i> JSON
+                    </button>
+                    <button class="modal-close-btn" id="closeViewModalBtn">&times;</button>
+                </div>
+            </div>
+
+            <!-- Printable Document Body -->
+            <div class="printable-document-body" id="printableReportContent">
+                <!-- Header -->
+                <div class="doc-official-header">
+                    <div class="doc-brand">
+                        <div class="doc-logo"><i class="fa-solid fa-leaf"></i></div>
+                        <div>
+                            <h2>MethaneVision <span>AI</span></h2>
+                            <p>Environmental Intelligence & Multispectral Audit</p>
+                        </div>
+                    </div>
+                    <div class="doc-meta-right">
+                        <strong id="docReportCode">RPT-2026-0101</strong>
+                        <span>Issue Date: <span id="docCreatedAt">2026-08-29</span></span>
+                        <span class="severity-pill high" id="docSeverityBadge">High Severity</span>
+                    </div>
+                </div>
+
+                <hr class="doc-divider">
+
+                <!-- Title & Location Banner -->
+                <div class="doc-title-section">
+                    <span class="doc-section-tag">FORMAL ASSESSMENT DOSSIER</span>
+                    <h1 id="docTitle">Environmental Methane Anomaly Assessment</h1>
+                    <p class="doc-location-line">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="docLocationText">Hassi Messaoud Basin, Algeria</span>
+                        &bull; Coordinates: <span id="docCoordsText">35.8247° N, -0.2949° E</span>
+                    </p>
+                </div>
+
+                <!-- Section 1: Executive Summary -->
+                <div class="doc-section">
+                    <h3>1. Executive Assessment Summary</h3>
+                    <p id="docSummaryText" class="doc-body-paragraph">
+                        An automated environmental audit was conducted using Sentinel-2 MSI multispectral surface reflectance.
+                    </p>
+                </div>
+
+                <!-- Section 2: Sensor & Observation Details -->
+                <div class="doc-section">
+                    <h3>2. Observation & Satellite Telemetry</h3>
+                    <div class="doc-meta-table">
+                        <div class="doc-cell">
+                            <span>Satellite Sensor:</span>
+                            <strong id="docSatellite">Sentinel-2 L2A (MSI)</strong>
+                        </div>
+                        <div class="doc-cell">
+                            <span>Observation Date:</span>
+                            <strong id="docObsDate">2026-08-29</strong>
+                        </div>
+                        <div class="doc-cell">
+                            <span>Sentinel-2 Tile ID:</span>
+                            <strong id="docTileId">T31SBV</strong>
+                        </div>
+                        <div class="doc-cell">
+                            <span>Target Sector:</span>
+                            <strong id="docSector">Oil and Gas</strong>
+                        </div>
+                        <div class="doc-cell">
+                            <span>UNEP MARS Flux Rate:</span>
+                            <strong id="docFluxRate" class="highlight-text">1,372 kg/hr</strong>
+                        </div>
+                        <div class="doc-cell">
+                            <span>Spatial Resolution:</span>
+                            <strong>10 meters</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: AI Random Forest Classification -->
+                <div class="doc-section">
+                    <h3>3. AI Random Forest Classification (300 Trees)</h3>
+                    <div class="doc-ai-results-card">
+                        <div class="doc-ai-row">
+                            <div>
+                                <span class="sub-label">Classification Output</span>
+                                <h3 id="docAiPrediction" class="highlight-text">Potential Methane Anomaly</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="sub-label">Model Statistical Confidence</span>
+                                <h2 id="docConfidence" class="highlight-confidence">84.3%</h2>
+                            </div>
+                        </div>
+                        <p class="doc-note">
+                            Classification derived from 27 multi-band features (B02, B03, B04, B08, band ratios, and normalized indices)
+                            benchmarked against 500 Sentinel-2 patches correlated with UNEP MARS events.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 4: Spectral Assessment -->
+                <div class="doc-section">
+                    <h3>4. Multispectral Signature Analysis</h3>
+                    <p id="docSpectralSummaryText" class="doc-body-paragraph">
+                        Evaluation assessed reflectance across Blue, Green, Red, and Near-Infrared spectra with normalized ratios.
+                    </p>
+                </div>
+
+                <!-- Section 5: Recommended Mitigation Actions -->
+                <div class="doc-section">
+                    <h3>5. Recommended Environmental Actions</h3>
+                    <ul class="doc-action-list">
+                        <li>Cross-verify observation coordinate footprint with localized infrastructure asset registers.</li>
+                        <li>Dispatch ground-based optical gas imaging (OGI) or drone-mounted hyperspectral survey.</li>
+                        <li>Review operational flaring and valve logs during Sentinel-2 acquisition window.</li>
+                    </ul>
+                </div>
+
+                <!-- Section 6: Scientific Disclaimer -->
+                <div class="doc-disclaimer-box">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Mandatory Scientific Sensor Disclaimer</strong>
+                        <p id="docDisclaimerText">
+                            Sentinel-2 is not a methane-specific sensor. Findings reflect AI model anomaly classification based on Sentinel-2 multispectral reflectance patterns correlated with UNEP MARS events.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="doc-footer-signoff">
+                    <div>
+                        <small>Report generated by MethaneVision AI Intelligence Engine</small><br>
+                        <small>Data Source: Copernicus Sentinel-2 L2A &bull; UNEP MARS Registry</small>
+                    </div>
+                    <div class="signoff-signature">
+                        <span>Automated Verification Hash:</span>
+                        <code id="docHash">MV-VERIFIED-AUTH</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         GENERATE NEW REPORT MODAL
+    ===================================================== -->
+    <div class="modal-backdrop" id="generateReportModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-circle-plus"></i> Generate Environmental Report</h3>
+                <button class="modal-close-btn" id="closeGenerateModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="generateReportForm">
+                    <div class="form-group">
+                        <label>Base on Analysis Record (Optional)</label>
+                        <select id="genSourceAnalysisSelect" class="form-select">
+                            <option value="">-- Manual Entry / Custom Hotspot --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label>Report Title</label>
+                        <input type="text" id="genTitleInput" class="form-input" placeholder="e.g. Methane Anomaly Assessment - Permian Basin">
+                    </div>
+
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Location Name</label>
+                            <input type="text" id="genLocationInput" class="form-input" required placeholder="e.g. Permian Basin AOI">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" id="genCountryInput" class="form-input" placeholder="e.g. United States of America">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Latitude</label>
+                            <input type="number" step="0.0001" id="genLatInput" class="form-input" placeholder="31.9686">
+                        </div>
+                        <div class="form-group">
+                            <label>Longitude</label>
+                            <input type="number" step="0.0001" id="genLonInput" class="form-input" placeholder="-102.0779">
+                        </div>
+                    </div>
+
+                    <div class="form-row-3" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>AI Prediction</label>
+                            <select id="genPredictionSelect" class="form-select">
+                                <option value="Potential Methane Anomaly">Potential Methane Anomaly</option>
+                                <option value="Baseline / Control (No Anomaly)">Baseline / Control (No Anomaly)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Confidence (%)</label>
+                            <input type="number" step="0.1" id="genConfidenceInput" class="form-input" value="85.0">
+                        </div>
+                        <div class="form-group">
+                            <label>Severity</label>
+                            <select id="genSeveritySelect" class="form-select">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Reported Flux Rate (kg/hr)</label>
+                            <input type="number" step="1" id="genFluxInput" class="form-input" placeholder="2650">
+                        </div>
+                        <div class="form-group">
+                            <label>Sector</label>
+                            <input type="text" id="genSectorInput" class="form-input" value="Oil and Gas">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label>Executive Notes / Summary</label>
+                        <textarea id="genSummaryInput" rows="3" class="form-input" placeholder="Environmental notes or operational context..."></textarea>
+                    </div>
+
+                    <div class="modal-actions" style="margin-top: 20px;">
+                        <button type="submit" class="primary-btn" id="submitReportBtn">
+                            <i class="fa-solid fa-check"></i> Generate & Save Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports JS -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/reports.js"></script>
+</body>
+</html>

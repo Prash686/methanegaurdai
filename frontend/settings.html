@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MethaneVision AI | Settings & Preferences</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Core Theme CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Settings Custom CSS -->
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="brand-text">
+                <h2>MethaneVision <span>AI</span></h2>
+                <p>Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="satellite.html" class="nav-item">
+                <i class="fa-solid fa-satellite"></i>
+                <span>Satellite Imagery</span>
+            </a>
+
+            <a href="hotspot.html" class="nav-item">
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Hotspot Detection</span>
+            </a>
+
+            <a href="analysis.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analysis</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="alerts.html" class="nav-item notification-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Alerts</span>
+                <span class="nav-badge" id="sidebarAlertBadge">--</span>
+            </a>
+
+            <a href="settings.html" class="nav-item active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="environment-box">
+                <div class="environment-icon">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div>
+                    <strong>Environmental</strong>
+                    <small>Intelligence Platform</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN CONTENT AREA
+    ===================================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div class="page-title">
+                <span>CONFIGURATION</span>
+                <h1>Settings & Preferences</h1>
+            </div>
+
+            <div class="topbar-right">
+                <a href="alerts.html" class="icon-btn" title="View Alerts" id="topAlertBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot" id="topNotificationDot">--</span>
+                </a>
+
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <strong id="userName">Researcher</strong>
+                        <span id="userRole">Environmental Analyst</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content settings-page-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section settings-welcome">
+                <div class="welcome-text">
+                    <span class="section-label">WORKSPACE MANAGEMENT</span>
+                    <h2>Account &amp; <span>Platform Preferences</span></h2>
+                    <p>
+                        Configure your researcher profile, calibrate the AI anomaly detection threshold,
+                        manage notification dispatch preferences, and maintain account security.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <button class="primary-btn" id="saveAllSettingsBtn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Save All Settings</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SETTINGS MAIN LAYOUT -->
+            <div class="settings-layout-grid">
+
+                <!-- LEFT SIDE NAVIGATION -->
+                <div class="panel settings-nav-panel">
+                    <div class="settings-nav-list">
+                        <button class="settings-nav-item active" data-section="profile-sec">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <div>
+                                <strong>Profile &amp; Organization</strong>
+                                <small>Analyst credentials &amp; team</small>
+                            </div>
+                        </button>
+
+                        <button class="settings-nav-item" data-section="detection-sec">
+                            <i class="fa-solid fa-sliders"></i>
+                            <div>
+                                <strong>Detection Preferences</strong>
+                                <small>Model threshold &amp; satellite</small>
+                            </div>
+                        </button>
+
+                        <button class="settings-nav-item" data-section="notifications-sec">
+                            <i class="fa-solid fa-bell"></i>
+                            <div>
+                                <strong>Notifications</strong>
+                                <small>Alert alerts &amp; email routing</small>
+                            </div>
+                        </button>
+
+                        <button class="settings-nav-item" data-section="security-sec">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <strong>Security &amp; Account</strong>
+                                <small>Firebase auth &amp; password</small>
+                            </div>
+                        </button>
+
+                        <button class="settings-nav-item" data-section="model-sec">
+                            <i class="fa-solid fa-microchip"></i>
+                            <div>
+                                <strong>Model Telemetry</strong>
+                                <small>Random Forest benchmarks</small>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE PANELS -->
+                <div class="settings-sections-wrapper">
+
+                    <!-- SECTION 1: PROFILE & ORGANIZATION -->
+                    <div class="panel settings-section-card active" id="profile-sec">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-label">IDENTITY</span>
+                                <h3>Profile &amp; Organization</h3>
+                            </div>
+                        </div>
+
+                        <form id="profileForm" class="settings-form">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label>Display Name</label>
+                                    <input type="text" id="profNameInput" class="form-input" placeholder="e.g. Gayatri">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address (Firebase Authenticated)</label>
+                                    <input type="email" id="profEmailInput" class="form-input" readonly style="background: #f1f5f9; color: #64748b;">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2" style="margin-top: 14px;">
+                                <div class="form-group">
+                                    <label>Organization / Department</label>
+                                    <input type="text" id="profOrgInput" class="form-input" value="Environmental Intelligence Institute">
+                                </div>
+                                <div class="form-group">
+                                    <label>Role / Position Title</label>
+                                    <input type="text" id="profRoleInput" class="form-input" value="Lead Environmental Analyst">
+                                </div>
+                            </div>
+
+                            <div class="form-actions-row">
+                                <button type="submit" class="primary-btn small-btn" id="saveProfileBtn">
+                                    <i class="fa-solid fa-check"></i> Save Profile
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- SECTION 2: DETECTION PREFERENCES -->
+                    <div class="panel settings-section-card" id="detection-sec">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-label">CALIBRATION</span>
+                                <h3>AI Anomaly Detection Preferences</h3>
+                            </div>
+                        </div>
+
+                        <form id="detectionForm" class="settings-form">
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Anomaly Classification Confidence Threshold</strong>
+                                    <p>Observations exceeding this confidence level automatically trigger High/Medium incident flags.</p>
+                                </div>
+                                <div class="setting-item-control threshold-control">
+                                    <input type="range" id="thresholdSlider" min="0.50" max="0.90" step="0.05" value="0.60">
+                                    <span class="threshold-badge" id="thresholdDisplay">60%</span>
+                                </div>
+                            </div>
+
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Default Satellite Sensor</strong>
+                                    <p>Primary satellite dataset preselected across Observation and Analysis workflows.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <select id="defaultSatSelect" class="form-select">
+                                        <option value="Sentinel-2 L2A" selected>Sentinel-2 L2A (MSI)</option>
+                                        <option value="Sentinel-5P TROPOMI">Sentinel-5P (TROPOMI - Regional)</option>
+                                        <option value="Landsat-8 OLI">Landsat-8 (OLI)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Console Accent Theme</strong>
+                                    <p>Select visual accent styling for charts and dashboard indicators.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <select id="themeAccentSelect" class="form-select">
+                                        <option value="blue" selected>Ocean Blue (Default)</option>
+                                        <option value="green">Forest Green</option>
+                                        <option value="purple">Cosmic Purple</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-actions-row">
+                                <button type="submit" class="primary-btn small-btn">
+                                    <i class="fa-solid fa-check"></i> Save Detection Preferences
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- SECTION 3: NOTIFICATIONS -->
+                    <div class="panel settings-section-card" id="notifications-sec">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-label">DISPATCH ROUTING</span>
+                                <h3>Notification Preferences</h3>
+                            </div>
+                        </div>
+
+                        <form id="notificationsForm" class="settings-form">
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Email Notifications</strong>
+                                    <p>Receive email dispatch notifications when potential methane anomalies are detected.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="emailNotifToggle" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>High Severity Alerts Only</strong>
+                                    <p>Suppress Medium and Low severity notifications, dispatching only critical anomalies.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="highSevOnlyToggle">
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions-row">
+                                <button type="submit" class="primary-btn small-btn">
+                                    <i class="fa-solid fa-check"></i> Save Notification Preferences
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- SECTION 4: SECURITY & ACCOUNT -->
+                    <div class="panel settings-section-card" id="security-sec">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-label">ACCESS CONTROL</span>
+                                <h3>Security &amp; Authentication</h3>
+                            </div>
+                        </div>
+
+                        <div class="settings-form">
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Firebase Identity Management</strong>
+                                    <p>Your session is securely verified with Firebase Authentication and FastAPI ID token validation.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <span class="badge badge-baseline"><i class="fa-solid fa-lock"></i> Protected</span>
+                                </div>
+                            </div>
+
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Password Reset</strong>
+                                    <p>Send an official password reset email link to your registered email address.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <button type="button" class="secondary-btn small-btn" id="sendPasswordResetBtn">
+                                        <i class="fa-solid fa-key"></i> Send Reset Email
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="setting-item-row">
+                                <div class="setting-item-info">
+                                    <strong>Account Logout</strong>
+                                    <p>Sign out of the MethaneVision AI platform across this workstation session.</p>
+                                </div>
+                                <div class="setting-item-control">
+                                    <button type="button" class="logout-btn" id="settingsLogoutBtn" style="padding: 10px 18px; border-radius: 8px;">
+                                        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 5: MODEL & SYSTEM TELEMETRY -->
+                    <div class="panel settings-section-card" id="model-sec">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-label">AI BENCHMARK</span>
+                                <h3>Machine Learning Model &amp; Dataset Specs</h3>
+                            </div>
+                        </div>
+
+                        <div class="telemetry-content">
+                            <div class="doc-meta-table" style="grid-template-columns: repeat(2, 1fr);">
+                                <div class="doc-cell">
+                                    <span>Model Architecture:</span>
+                                    <strong>Random Forest Classifier (300 Trees)</strong>
+                                </div>
+                                <div class="doc-cell">
+                                    <span>Pickle Artifact:</span>
+                                    <code>methaneguard_random_forest.pkl</code>
+                                </div>
+                                <div class="doc-cell">
+                                    <span>Total Benchmark Patches:</span>
+                                    <strong>500 Patches (250 Plume, 250 Control)</strong>
+                                </div>
+                                <div class="doc-cell">
+                                    <span>Split Verification:</span>
+                                    <strong>GroupShuffleSplit (40 Train / 10 Test Groups)</strong>
+                                </div>
+                                <div class="doc-cell">
+                                    <span>Test Accuracy:</span>
+                                    <strong class="highlight-text">60.00%</strong>
+                                </div>
+                                <div class="doc-cell">
+                                    <span>Test Precision / Recall / F1:</span>
+                                    <strong>60.87% / 56.00% / 58.33%</strong>
+                                </div>
+                            </div>
+
+                            <div class="scientific-disclaimer-box" style="margin-top: 16px;">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <div>
+                                    <strong>Scientific Accuracy Principle</strong>
+                                    <p>
+                                        Sentinel-2 is not a methane-specific sensor.
+                                        Never claim "confirmed methane", "methane definitely detected", or "verified methane emission".
+                                        Use: "Potential methane anomaly", "Potential methane hotspot", "MARS-associated classification",
+                                        "AI model prediction", or "Potential methane-related anomaly".
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <div>
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>MethaneVision AI Platform</span>
+                </div>
+                <span>Security &bull; Preferences &bull; PostgreSQL Configuration</span>
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- Settings JS -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/settings.js"></script>
+</body>
+</html>

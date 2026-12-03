@@ -1,0 +1,236 @@
+/* =====================================================
+   METHANEVISION AI - SETTINGS MODULE CSS
+===================================================== */
+
+.settings-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.settings-welcome {
+    background: linear-gradient(135deg, #06244d 0%, #1e293b 100%);
+}
+
+/* SETTINGS LAYOUT */
+.settings-layout-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+    .settings-layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LEFT NAVIGATION */
+.settings-nav-panel {
+    padding: 12px;
+}
+
+.settings-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.settings-nav-item {
+    border: none;
+    background: transparent;
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    color: var(--text);
+}
+
+.settings-nav-item i {
+    font-size: 18px;
+    color: var(--text-light);
+    width: 22px;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.settings-nav-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.settings-nav-item strong {
+    font-size: 13.5px;
+    color: var(--text-dark);
+}
+
+.settings-nav-item small {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.settings-nav-item:hover {
+    background: #f1f5f9;
+}
+
+.settings-nav-item.active {
+    background: var(--blue-soft);
+}
+
+.settings-nav-item.active i {
+    color: var(--blue);
+}
+
+.settings-nav-item.active strong {
+    color: var(--blue);
+}
+
+/* RIGHT SECTIONS */
+.settings-sections-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-section-card {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.settings-section-card.active {
+    display: block;
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 14px;
+}
+
+.form-actions-row {
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* SETTING ITEM ROW */
+.setting-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 20px;
+}
+
+.setting-item-row:last-of-type {
+    border-bottom: none;
+}
+
+.setting-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 500px;
+}
+
+.setting-item-info strong {
+    font-size: 13.5px;
+    color: var(--text-dark);
+}
+
+.setting-item-info p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.45;
+}
+
+.setting-item-control {
+    flex-shrink: 0;
+}
+
+.threshold-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.threshold-control input[type="range"] {
+    width: 140px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.threshold-badge {
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #bad6fa;
+}
+
+/* SWITCH TOGGLE */
+.switch-toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+}
+
+.switch-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider-toggle {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.25s;
+    border-radius: 34px;
+}
+
+.slider-toggle:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.25s;
+    border-radius: 50%;
+}
+
+input:checked + .slider-toggle {
+    background-color: var(--blue);
+}
+
+input:checked + .slider-toggle:before {
+    transform: translateX(22px);
+}
+
+/* TELEMETRY */
+.telemetry-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 14px;
+}

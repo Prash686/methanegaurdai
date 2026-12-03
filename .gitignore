@@ -1,0 +1,25 @@
+# Python environments and generated files
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Credentials and local configuration
+.env
+.env.*
+**/.env
+**/.env.*
+**/serviceAccountKey.json
+
+# Local databases and trained model artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+
+# Large imagery and local datasets
+/dataset/
+/backend/dataset/
+*.tif
+*.tiff
+*.jp2

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MethaneVision AI | Anomaly Alerts</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Core Theme CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Alerts Custom CSS -->
+    <link rel="stylesheet" href="css/alerts.css">
+    <link rel="stylesheet" href="css/sidebar-collapse.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="brand-text">
+                <h2>MethaneVision <span>AI</span></h2>
+                <p>Cleaner Air&nbsp;&nbsp;•&nbsp;&nbsp;Safer Planet</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="satellite.html" class="nav-item">
+                <i class="fa-solid fa-satellite"></i>
+                <span>Satellite Imagery</span>
+            </a>
+
+            <a href="hotspot.html" class="nav-item">
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Hotspot Detection</span>
+            </a>
+
+            <a href="analysis.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analysis</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="alerts.html" class="nav-item active notification-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Alerts</span>
+                <span class="nav-badge" id="sidebarAlertBadge">--</span>
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="environment-box">
+                <div class="environment-icon">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div>
+                    <strong>Environmental</strong>
+                    <small>Intelligence Platform</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN CONTENT AREA
+    ===================================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div class="page-title">
+                <span>INCIDENT DISPATCH</span>
+                <h1>Anomaly Alerts</h1>
+            </div>
+
+            <div class="topbar-right">
+                <a href="alerts.html" class="icon-btn" title="View Alerts" id="topAlertBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot" id="topNotificationDot">--</span>
+                </a>
+
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <strong id="userName">Researcher</strong>
+                        <span id="userRole">Environmental Analyst</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content alerts-page-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section alerts-welcome">
+                <div class="welcome-text">
+                    <span class="section-label">REAL-TIME SURVEILLANCE FEED</span>
+                    <h2>Environmental <span>Anomaly Incident Feed</span></h2>
+                    <p>
+                        Automated and analyst-dispatched alerts derived from Sentinel-2 multispectral MSI anomaly flags
+                        and UNEP MARS event correlations. Track, investigate, and resolve emission anomalies.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <button class="primary-btn" id="openCreateAlertModalBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Create Manual Alert</span>
+                    </button>
+
+                    <button class="secondary-btn" id="markAllReadBtn">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span>Mark All Read</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STATS GRID -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <span class="stat-status">Dispatch</span>
+                    </div>
+                    <p>Active Anomaly Alerts</p>
+                    <h3 id="statActiveAlerts">--</h3>
+                    <div class="stat-change down">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                        <span>Unresolved Targets</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-magnifying-glass-location"></i>
+                        </div>
+                        <span class="stat-status">In Review</span>
+                    </div>
+                    <p>Investigating</p>
+                    <h3 id="statInvestigatingAlerts">--</h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-spinner"></i>
+                        <span>Ground / Drone Verification</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-status">Closed</span>
+                    </div>
+                    <p>Resolved Incidents</p>
+                    <h3 id="statResolvedAlerts">--</h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Mitigated or Closed</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <span class="stat-status">Inbox</span>
+                    </div>
+                    <p>Unread Notifications</p>
+                    <h3 id="statUnreadAlerts">--</h3>
+                    <div class="stat-change up">
+                        <i class="fa-solid fa-inbox"></i>
+                        <span>Awaiting Analyst Review</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTER & SEARCH PANEL -->
+            <section class="panel filter-panel">
+                <div class="alerts-filter-grid">
+                    <div class="filter-item search-item">
+                        <label><i class="fa-solid fa-magnifying-glass"></i> Search Alerts</label>
+                        <input type="text" id="alertSearchInput" placeholder="Search by location, country, code..." class="form-input">
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Status</label>
+                        <select id="alertStatusFilter" class="form-select">
+                            <option value="all">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Investigating">Investigating</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Severity</label>
+                        <select id="alertSeverityFilter" class="form-select">
+                            <option value="all">All Severities</option>
+                            <option value="High">High Severity</option>
+                            <option value="Medium">Medium Severity</option>
+                            <option value="Low">Low Severity</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Read State</label>
+                        <select id="alertReadFilter" class="form-select">
+                            <option value="all">All Alerts</option>
+                            <option value="unread">Unread Only</option>
+                            <option value="read">Read Only</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item action-item">
+                        <label>&nbsp;</label>
+                        <button class="filter-clear" id="clearAlertFilters">
+                            <i class="fa-solid fa-xmark"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALERTS FEED LIST -->
+            <section class="alerts-feed-section" id="alertsFeed">
+                <!-- Populated dynamically via JS -->
+                <div class="loading-state-card">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading anomaly alerts from PostgreSQL...</span>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <div>
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>MethaneVision AI Platform</span>
+                </div>
+                <span>Sentinel-2 Multispectral Alerts &bull; UNEP MARS Alignment &bull; Rapid Response</span>
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- =====================================================
+         CREATE MANUAL ALERT MODAL
+    ===================================================== -->
+    <div class="modal-backdrop" id="createAlertModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Create Anomaly Incident Alert</h3>
+                <button class="modal-close-btn" id="closeCreateModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createAlertForm">
+                    <div class="form-group">
+                        <label>Alert Title</label>
+                        <input type="text" id="altTitleInput" class="form-input" required placeholder="e.g. Elevated Multispectral Anomaly Flag - Permian Basin">
+                    </div>
+
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Location Name</label>
+                            <input type="text" id="altLocationInput" class="form-input" required placeholder="e.g. Permian Basin AOI">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" id="altCountryInput" class="form-input" placeholder="e.g. United States of America">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Latitude</label>
+                            <input type="number" step="0.0001" id="altLatInput" class="form-input" placeholder="31.9686">
+                        </div>
+                        <div class="form-group">
+                            <label>Longitude</label>
+                            <input type="number" step="0.0001" id="altLonInput" class="form-input" placeholder="-102.0779">
+                        </div>
+                    </div>
+
+                    <div class="form-row-3" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Severity</label>
+                            <select id="altSeveritySelect" class="form-select">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Initial Status</label>
+                            <select id="altStatusSelect" class="form-select">
+                                <option value="Active" selected>Active</option>
+                                <option value="Investigating">Investigating</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Confidence (%)</label>
+                            <input type="number" step="0.1" id="altConfidenceInput" class="form-input" value="84.0">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label>Alert Description / Environmental Context</label>
+                        <textarea id="altMessageInput" rows="3" class="form-input" required placeholder="Describe the spectral anomaly pattern, UNEP MARS correlation, or mitigation required..."></textarea>
+                    </div>
+
+                    <div class="modal-actions" style="margin-top: 20px;">
+                        <button type="submit" class="primary-btn" id="submitAlertBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Dispatch Alert
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts JS -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/alerts.js"></script>
+</body>
+</html>

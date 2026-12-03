@@ -1,0 +1,126 @@
+:root {
+    --sidebar-expanded-width: 255px;
+}
+
+.sidebar-collapse-toggle {
+    position: fixed;
+    top: 96px;
+    left: calc(var(--sidebar-expanded-width) - 14px);
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #d5e0ec;
+    border-radius: 50%;
+    background: #fff;
+    color: #42617f;
+    box-shadow: 0 3px 12px rgba(6, 36, 77, 0.18);
+    cursor: pointer;
+    transition: left 240ms ease, color 180ms ease, background 180ms ease;
+}
+
+.sidebar-collapse-toggle:hover {
+    background: var(--blue-soft, #eaf4ff);
+    color: var(--blue, #0b5db7);
+}
+
+.sidebar-collapse-toggle:focus-visible {
+    outline: 2px solid var(--blue-light, #1687f5);
+    outline-offset: 2px;
+}
+
+@media (min-width: 901px) {
+    .sidebar {
+        overflow: visible;
+        transition: width 240ms ease;
+    }
+
+    .main-content {
+        transition: margin-left 240ms ease;
+    }
+
+    body.sidebar-collapsed .sidebar {
+        width: 76px;
+    }
+
+    body.sidebar-collapsed .main-content {
+        margin-left: 76px;
+    }
+
+    body.sidebar-collapsed .brand {
+        justify-content: center;
+        gap: 0;
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    body.sidebar-collapsed .brand-text,
+    body.sidebar-collapsed .environment-box {
+        display: none !important;
+    }
+
+    body.sidebar-collapsed .sidebar-nav {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    body.sidebar-collapsed .sidebar-nav .nav-item {
+        justify-content: center;
+        gap: 0;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    body.sidebar-collapsed .sidebar-nav .nav-item > span:not(.nav-badge) {
+        display: none !important;
+    }
+
+    body.sidebar-collapsed .sidebar-nav .nav-item i {
+        font-size: 18px;
+    }
+
+    body.sidebar-collapsed .sidebar-nav .nav-badge {
+        position: absolute;
+        top: 3px;
+        right: 2px;
+        width: 15px;
+        min-width: 15px;
+        height: 15px;
+        margin: 0;
+        font-size: 8px;
+    }
+
+    body.sidebar-collapsed .sidebar-bottom {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    body.sidebar-collapsed .logout-btn {
+        justify-content: center;
+        width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+        font-size: 0;
+    }
+
+    body.sidebar-collapsed .logout-btn i {
+        font-size: 15px;
+    }
+
+    body.sidebar-collapsed .sidebar-collapse-toggle {
+        left: 62px;
+    }
+
+    body.sidebar-collapsed .sidebar-collapse-toggle i {
+        transform: rotate(180deg);
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar-collapse-toggle {
+        display: none;
+    }
+}
